@@ -69,6 +69,13 @@ h1, h2, legend { font-family: var(--f-head); }
   color: var(--tinta); font: 600 .85rem var(--f-head); text-decoration: none; cursor: pointer;
 }
 .adm-top__ver:hover, .adm-top__salir:hover { border-color: var(--tinta); }
+/* Total de ingresos: la barra es fija, así se ve siempre al subir o bajar */
+.adm-top__visitas {
+  display: inline-flex; align-items: baseline; gap: .3rem; margin-right: .6rem;
+  color: var(--tinta-suave); font: 600 .85rem var(--f-head); text-decoration: none; white-space: nowrap;
+}
+.adm-top__visitas strong { color: var(--tinta); font-size: 1.3rem; font-weight: 800; }
+.adm-top__visitas:hover span { text-decoration: underline; }
 .adm-estado {
   display: inline-flex; align-items: center; min-height: 40px; padding: 0 .9rem;
   background: var(--error); color: #fff; font: 700 .8rem var(--f-head); text-decoration: none;
@@ -291,10 +298,21 @@ body.adm--acceso { display: grid; place-items: center; min-height: 100vh; paddin
 @media (max-width: 560px) {
   .adm-top { padding: .5rem .75rem; }
   .adm-top__marca span { display: none; }
-  .adm-top { flex-wrap: wrap; row-gap: .5rem; }
-  .adm-top__ver, .adm-top__salir { padding: 0 .7rem; }
+  /* Una sola fila (el menú de pestañas va fijo justo debajo, a 64 px) */
+  .adm-top { gap: .5rem; }
+  .adm-top__marca img { height: 30px; }
+  .adm-top__acciones { gap: .4rem; }
+  .adm-top__ver, .adm-estado__extra { display: none; }
+  .adm-estado { padding: 0 .6rem; }
+  .adm-top__salir { padding: 0 .7rem; }
+  .adm-top__visitas { margin-right: .1rem; font-size: .78rem; }
+  .adm-top__visitas strong { font-size: 1.1rem; }
   .adm-caja { padding: 1.1rem 1rem 1.2rem; }
   .adm-head h1 { font-size: 1.35rem; }
   .adm-cifras dd { font-size: 1.6rem; }
   .adm-tabla__barra { display: none; }
+}
+@media (max-width: 380px) {
+  .adm-top { padding: .5rem; gap: .4rem; }
+  .adm-top__marca img { height: 26px; }
 }

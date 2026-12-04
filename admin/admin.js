@@ -59,21 +59,21 @@
     });
   });
 
-  /* ---------- Total de visitas y personas ahora ---------- */
+  /* ---------- Total de visitas (barra fija y «Uso») y personas ahora ---------- */
   const ahora = document.querySelector('[data-ahora]');
-  const total = document.querySelector('[data-total]');
-  const totalTxt = document.querySelector('[data-total-txt]');
-  if (ahora) {
+  const totales = document.querySelectorAll('[data-total]');
+  const totalTxts = document.querySelectorAll('[data-total-txt]');
+  if (ahora || totales.length) {
     const leer = () => {
       if (document.hidden) return;
       fetch('../api/online.php', { cache: 'no-store' })
         .then((r) => (r.ok ? r.json() : null))
         .then((d) => {
           if (!d) return;
-          if (typeof d.online === 'number') ahora.textContent = d.online.toLocaleString('es-CO');
-          if (total && typeof d.total === 'number') {
-            total.textContent = d.total.toLocaleString('es-CO');
-            if (totalTxt) totalTxt.textContent = d.total === 1 ? 'visita' : 'visitas';
+          if (ahora && typeof d.online === 'number') ahora.textContent = d.online.toLocaleString('es-CO');
+          if (typeof d.total === 'number') {
+            totales.forEach((el) => { el.textContent = d.total.toLocaleString('es-CO'); });
+            totalTxts.forEach((el) => { el.textContent = d.total === 1 ? 'visita' : 'visitas'; });
           }
         })
         .catch(() => {});

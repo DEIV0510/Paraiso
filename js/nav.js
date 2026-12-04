@@ -226,10 +226,20 @@
   const year = document.getElementById('year');
   if (year) year.textContent = String(new Date().getFullYear());
 
-  /* ---------- Personas con la página abierta (solo para el panel) ----------
+  /* ---------- Contador de visitas ----------
      Las 3 páginas mandan un latido a api/online.php cada 25 s mientras la
-     pestaña está a la vista. La página no muestra ningún contador: el total
-     de visitas y las personas de ahora se ven solo en /admin. */
+     pestaña está a la vista (el panel cuenta así quién la tiene abierta).
+     La respuesta trae el total de visitas y si ya llegó al mínimo que se
+     eligió en el panel; entonces se muestra el recuadro fijo #visitas. */
+  const visitas = document.getElementById('visitas');
+  const visitasNum = visitas && visitas.querySelector('[data-total]');
+  const visitasTxt = visitas && visitas.querySelector('[data-total-txt]');
+  const showTotal = (d) => {
+    if (!visitas || !visitasNum || !d || !d.mostrar || typeof d.total !== 'number' || d.total < 1) return;
+    visitasNum.textContent = d.total.toLocaleString('es-CO');
+    if (visitasTxt) visitasTxt.textContent = d.total === 1 ? 'visita' : 'visitas';
+    visitas.hidden = false;
+  };
   let visitId = '';
   try { visitId = localStorage.getItem('paraisos_vid') || ''; } catch (e) { /* sin almacenamiento */ }
   if (!/^[a-f0-9]{24}$/.test(visitId)) {
@@ -243,9 +253,10 @@
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ id: visitId }),
       cache: 'no-store',
-    }).catch(() => {});
+    }).then((r) => (r.ok ? r.json() : null)).then(showTotal).catch(() => {});
   };
-  beat();
+  // El primero, un momento después de anotar esta visita (más abajo)
+  setTimeout(beat, 600);
   setInterval(beat, 25000);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) beat(); });
   window.addEventListener('pagehide', () => {

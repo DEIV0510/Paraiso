@@ -160,6 +160,7 @@ function ajustes_defecto(): array
     ],
     'secciones' => [
       'cinta' => true,
+      'contador' => true,
       'mapa' => true,
       'asistente' => true,
       'servicios' => true,
@@ -174,6 +175,8 @@ function ajustes_defecto(): array
       'activo' => false,
       'mensaje' => 'Estamos actualizando la página. Mientras tanto, escríbenos por WhatsApp y te atendemos.',
     ],
+    // El contador de visitas de la página aparece desde este total (0 = siempre)
+    'contador_minimo' => 0,
   ];
 }
 
@@ -195,6 +198,7 @@ function secciones_nombres(): array
 {
   return [
     'cinta' => ['Cinta superior', 'La franja que corre arriba con tarifas y datos (en las 3 páginas).'],
+    'contador' => ['Contador de visitas', 'El recuadro fijo abajo a la izquierda con el total de visitas, en las 3 páginas.'],
     'mapa' => ['Mapa de destinos', 'El mapa 3D de Colombia del inicio.'],
     'asistente' => ['Cotizador', 'El asistente de 5 pasos y su enlace «Cotizar» del menú.'],
     'servicios' => ['Servicios', 'Ancestralidad, excursiones, alianzas y demás servicios.'],
@@ -254,6 +258,9 @@ function ajustes_normalizar(array $g): array
       }
     }
     $a['cinta'] = $lista;
+  }
+  if (isset($g['contador_minimo']) && is_int($g['contador_minimo']) && $g['contador_minimo'] >= 0) {
+    $a['contador_minimo'] = min(100000, $g['contador_minimo']);
   }
   $a['actualizado'] = isset($g['actualizado']) && is_string($g['actualizado']) ? $g['actualizado'] : '';
   return $a;

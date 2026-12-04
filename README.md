@@ -36,7 +36,7 @@ assets/videos/           hero-bg-h-1920 (pantallas grandes o retina), hero-bg-h-
                          en H.264 y AV1 (-av1). Fuentes: 2 tomas de Pixabay (356820 y 356815),
                          bucle de 14 s
 assets/data/             colombia.geo.json simplificado
-api/online.php           total de visitas y personas con la página abierta (solo para el panel)
+api/online.php           total de visitas (contador fijo y panel) y personas con la página abierta
 api/evento.php           recibe visitas y toques a WhatsApp, Llamar y Cotizar (estadísticas)
 api/tema.php             hoja con los colores elegidos en el panel
 pagina.php               sirve las 3 páginas con los ajustes del panel aplicados
@@ -45,22 +45,31 @@ css/aviso.css            página de «Volvemos pronto» del modo mantenimiento
 dev-router.php           solo local: imita el .htaccess con php -S (no se publica)
 ```
 
-### Contador de visitas (solo en el panel)
+### Contador de visitas
 
-La página pública no muestra ningún contador: el dueño lo quiere solo en el
-panel. «Uso de la página» muestra primero el total de visitas: todas las
-páginas vistas (inicio, Nosotros y Tienda) desde que se empezó a contar, el
-2026-12-04. Cada página vista la anota `api/evento.php` (sin robots, sin las
-visitas de quien tiene el panel abierto y con un tope de 400 por conexión al
-día) y suma 1 en `/home/viajespa/paraisos-data/uso/total.json`. Si ese archivo
-falta, se rearma con las estadísticas de cada mes.
+`#visitas` («1.234 visitas a la página») es un recuadro fijo abajo a la
+izquierda en las 3 páginas: se ve al subir o bajar (el header se esconde al
+bajar), para que quien entra vea que la página tiene tráfico. En el inicio va
+a la derecha del botón de pausa del video; en celular es una pestaña pegada
+al borde de abajo o encima de la barra «Llamar / Cotizar». El total también
+está fijo en la barra superior del panel y primero en «Uso de la página».
 
-`js/nav.js` manda además un latido a `api/online.php` cada 25 s mientras la
-pestaña está a la vista (y avisa al cerrarla). El PHP guarda quién latió en el
-último minuto en `online.json`, para que el panel muestre cuántos tienen la
-página abierta, y devuelve el total para refrescarlo. Todo sin cookies ni datos
-personales (cada navegador manda un id aleatorio; la IP solo se usa resumida
-con un hash que cambia cada día).
+Cuenta todas las páginas vistas (inicio, Nosotros y Tienda) desde que se
+empezó a contar, el 2026-12-04. Cada página vista la anota `api/evento.php`
+(sin robots, sin las visitas de quien tiene el panel abierto y con un tope de
+400 por conexión al día) y suma 1 en `/home/viajespa/paraisos-data/uso/total.json`.
+Si ese archivo falta, se rearma con las estadísticas de cada mes.
+
+En el panel, «Diseño y secciones» lo apaga o elige desde cuántas visitas
+aparece («Mostrar el contador de visitas desde», 0 = siempre), para no
+mostrar números pequeños.
+
+`js/nav.js` manda un latido a `api/online.php` cada 25 s mientras la pestaña
+está a la vista (y avisa al cerrarla). El PHP guarda quién latió en el último
+minuto en `online.json` (personas ahora, para el panel) y responde el total y
+si ya llegó al mínimo. Todo sin cookies ni datos personales (cada navegador
+manda un id aleatorio; la IP solo se usa resumida con un hash que cambia cada
+día).
 
 ## Panel de administración
 
@@ -77,9 +86,9 @@ https://viajesparaisos.com/admin/ (Google no lo indexa). Secciones:
 - **Tarifas y cinta**: tarifas «desde» (vacío = «Precio por WhatsApp») en
   tarjetas, mapa, cotizador y Putumayo; frases de la cinta superior.
 - **Diseño y secciones**: 4 colores de marca (no deja guardar combinaciones
-  ilegibles) y encender o apagar cinta, mapa, cotizador, servicios,
-  quiénes somos, tienda, galería, preguntas, botón de WhatsApp y barra del
-  celular.
+  ilegibles), encender o apagar cinta, contador de visitas, mapa, cotizador,
+  servicios, quiénes somos, tienda, galería, preguntas, botón de WhatsApp y
+  barra del celular, y desde cuántas visitas aparece el contador.
 - **Mantenimiento**: aviso de «Volvemos pronto» con WhatsApp (código 503).
 - **Historial**: copia de cada cambio (las últimas 40) y «volver todo a como
   estaba al principio».

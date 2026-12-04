@@ -156,6 +156,8 @@ function accion_diseno(array $a): array
   foreach (array_keys(ajustes_defecto()['secciones']) as $k) {
     $nuevo['secciones'][$k] = post_si('sec_' . $k);
   }
+  $minimo = (string) preg_replace('/\D/', '', post_texto('contador_minimo', 12));
+  $nuevo['contador_minimo'] = $minimo === '' ? 0 : min(100000, (int) $minimo);
   foreach (colores_problemas($nuevo['colores']) as $p) {
     $msgs[] = $p . ' Elige un tono más oscuro o vuelve a los originales.';
   }

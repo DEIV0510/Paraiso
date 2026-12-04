@@ -6,7 +6,7 @@
    ===================================================================== */
 declare(strict_types=1);
 
-const ADMIN_VERSION = '20261204b';
+const ADMIN_VERSION = '20261204d';
 
 function menu_admin(): array
 {
@@ -63,8 +63,11 @@ function pagina_abrir(string $s, array $a): void
     <span>Panel de administración</span>
   </a>
   <div class="adm-top__acciones">';
+  // Total de ingresos en la barra fija: se ve en todo el panel al subir o bajar
+  $total = uso_total();
+  echo '<a class="adm-top__visitas" href="./?s=uso" title="Páginas vistas en total. Clic para ver el detalle."><strong data-total>' . num($total) . '</strong> <span data-total-txt>' . ($total === 1 ? 'visita' : 'visitas') . '</span></a>';
   if ($a['mantenimiento']['activo']) {
-    echo '<a class="adm-estado" href="./?s=mantenimiento">Mantenimiento activo</a>';
+    echo '<a class="adm-estado" href="./?s=mantenimiento">Mantenimiento<span class="adm-estado__extra"> activo</span></a>';
   }
   echo '<a class="adm-top__ver" href="../" target="_blank" rel="noopener">Ver la página</a>
     <form method="post" action="./">
@@ -406,7 +409,9 @@ function vista_diseno(array $a): void
   foreach (secciones_nombres() as $k => $n) {
     interruptor('sec_' . $k, $n[0], $a['secciones'][$k], $n[1]);
   }
-  echo '</div></fieldset>';
+  echo '</div>';
+  campo('contador_minimo', 'Mostrar el contador de visitas desde', (string) $a['contador_minimo'], 'Total a partir del cual aparece en la página (hoy van ' . num(uso_total()) . '). 0 = siempre.', 'inputmode="numeric" maxlength="7" data-precio');
+  echo '</fieldset>';
   echo '<div class="adm-acciones"><button class="adm-btn" type="submit">Guardar cambios</button></div></form>';
 
   form_abrir('diseno', 'colores_originales', '¿Volver a los colores originales de PARAISOS?');
