@@ -4,7 +4,9 @@ Sitio estático de PARAISOS - Agencia de Viajes & Turismo (RNT 84258).
 En vivo: https://viajesparaisos.com/
 
 HTML, CSS y JavaScript sin build ni dependencias. Todas las cotizaciones
-terminan en WhatsApp (+57 315 734 7306).
+terminan en WhatsApp (+57 315 734 7306). Un panel en `/admin` (PHP, sin base
+de datos) cambia textos, contacto, tarifas, colores y secciones, y muestra
+cuánta gente usa la página.
 
 ## Páginas
 
@@ -35,6 +37,12 @@ assets/videos/           hero-bg-h-1920 (pantallas grandes o retina), hero-bg-h-
                          bucle de 14 s
 assets/data/             colombia.geo.json simplificado
 api/online.php           personas viendo la página ahora (PHP del hosting, sin base de datos)
+api/evento.php           recibe visitas y toques a WhatsApp, Llamar y Cotizar (estadísticas)
+api/tema.php             hoja con los colores elegidos en el panel
+pagina.php               sirve las 3 páginas con los ajustes del panel aplicados
+admin/                   panel de administración (admin/inc no se puede abrir desde la web)
+css/aviso.css            página de «Volvemos pronto» del modo mantenimiento
+dev-router.php           solo local: imita el .htaccess con php -S (no se publica)
 ```
 
 ### Personas viendo la página
@@ -48,12 +56,57 @@ que cambia cada día, para que una conexión no sume más de 4). No cuenta
 robots ni navegadores automáticos. La línea del hero (`#enLinea`) se ve en
 computador y celular desde 1 persona («1 persona viendo la página ahora»).
 
+## Panel de administración
+
+https://viajesparaisos.com/admin/ (Google no lo indexa). Secciones:
+
+- **Uso de la página**: visitantes, páginas vistas, toques a WhatsApp y a
+  «Llamar», cotizaciones, de dónde llegan (Google, Facebook, Instagram...),
+  celular o computador, en qué parte tocan WhatsApp y qué destinos cotizan.
+  Hoy, 7, 30 o 90 días. Sin cookies ni datos personales; no cuenta robots ni
+  las visitas de quien tiene el panel abierto.
+- **Textos y contacto**: portada del inicio, WhatsApp y teléfono, correos,
+  dirección (y su enlace a Maps), horario y Facebook, en las 3 páginas y en los
+  datos para Google.
+- **Tarifas y cinta**: tarifas «desde» (vacío = «Precio por WhatsApp») en
+  tarjetas, mapa, cotizador y Putumayo; frases de la cinta superior.
+- **Diseño y secciones**: 4 colores de marca (no deja guardar combinaciones
+  ilegibles) y encender o apagar cinta, contador, mapa, cotizador, servicios,
+  quiénes somos, tienda, galería, preguntas, botón de WhatsApp y barra del
+  celular.
+- **Mantenimiento**: aviso de «Volvemos pronto» con WhatsApp (código 503).
+- **Historial**: copia de cada cambio (las últimas 40) y «volver todo a como
+  estaba al principio».
+- **Contraseña**.
+
+Cómo funciona: `.htaccess` manda `/`, `nosotros.html` y `la-tienda.html` a
+`pagina.php`, que lee el HTML y aplica los ajustes sobre marcas en comentarios
+(`<!--s:galeria-->`, `<!--e:hero_titulo-->`, `<!--t:huila-->`,
+`<!--l:cinta-->`). Sin ajustes, la página sale idéntica al archivo, y si algo
+falla sirve el HTML tal cual. **Si editas los HTML a mano, no borres esas
+marcas.** Los datos de contacto se cambian buscando el texto original exacto.
+
+Los datos viven fuera de `public_html`, en `/home/viajespa/paraisos-data`:
+`ajustes.json`, `historial/`, `admin.json` (solo el hash de la contraseña),
+`sesiones/`, `intentos.json` y `uso/` (un archivo por mes).
+
+Seguridad: contraseña con `password_hash`, sesión con cookie `HttpOnly`,
+`Secure` y `SameSite=Strict` (se cierra tras 4 h sin uso o 12 h en total),
+token en cada formulario, 5 intentos fallidos = 15 min de espera (se duplica),
+y más de 40 fallos en una hora cierran la entrada 1 h para todos.
+
+**Primera vez o contraseña olvidada**: la contraseña solo se puede crear en
+las 3 horas siguientes a un «Deploy HEAD Commit». Si se olvida: en el
+Administrador de archivos del cPanel borra `/home/viajespa/paraisos-data/admin.json`,
+haz «Deploy HEAD Commit» y entra a `/admin` para crear una nueva. Los ajustes
+y las estadísticas no se pierden.
+
 ## Probar en local
 
-Con PHP (incluye el contador de personas): `php -S localhost:8080 -t .` y
-abrir http://localhost:8080. Para no escribir datos de prueba fuera del
-proyecto, antes `set PARAISOS_DATA=%TEMP%\paraisos-data`. Sin PHP también
-sirve `npx serve .` (el contador simplemente no aparece). El mapa necesita
+Con PHP: `php -S localhost:8080 dev-router.php` y abrir http://localhost:8080
+(el router imita el `.htaccess`: panel, ajustes y contador). Para no escribir
+datos de prueba fuera del proyecto, antes `set PARAISOS_DATA=%TEMP%\paraisos-data`.
+Sin PHP también sirve `npx serve .` (sin panel ni contador). El mapa necesita
 servidor: con `file://` no carga.
 
 ## Datos que se repiten
@@ -64,6 +117,9 @@ servidor: con `file://` no carga.
   `index.html` deben decir lo mismo.
 - Dirección, teléfono, correos, horario y RNT: `#contacto`, pie de las 3
   páginas y JSON-LD de las 3 páginas.
+
+El panel cambia todo eso a la vez al servir la página (los archivos no se
+tocan); si lo cambias a mano en el HTML, hazlo en todos los lugares.
 
 Por confirmar con el cliente: el horario (lunes a sábado, 8:00 a. m. a
 7:00 p. m.) y el pueblo indígena que falta en la lista de 15.
@@ -88,9 +144,10 @@ cPanel clona este repositorio de GitHub con «Git Version Control» en
 2. En cPanel > Git Version Control > Manage > Pull or Deploy: «Update from
    Remote» y después «Deploy HEAD Commit».
 
-`.cpanel.yml` copia a `public_html` solo las páginas, `robots.txt`,
-`sitemap.xml`, `.htaccess`, `css/`, `js/` y `assets/`: las herramientas locales
-(`start-server.*`, `extract-favicon.ps1`, este README) no se publican.
+`.cpanel.yml` copia a `public_html` solo las páginas, `pagina.php`,
+`robots.txt`, `sitemap.xml`, `.htaccess`, `css/`, `js/`, `assets/`, `api/` y
+`admin/`: las herramientas locales (`dev-router.php`, `start-server.*`,
+`extract-favicon.ps1`, este README) no se publican.
 `.htaccess` fuerza `https://viajesparaisos.com` (sin www), redirige El
 Piqueteadero, define la caché y bloquea `php.ini`.
 

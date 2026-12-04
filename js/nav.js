@@ -263,4 +263,45 @@
   window.addEventListener('pagehide', () => {
     if (navigator.sendBeacon) navigator.sendBeacon('api/online.php', JSON.stringify({ id: visitId, bye: true }));
   });
+
+  /* ---------- Uso de la página (para el panel /admin) ----------
+     Mismo id aleatorio, sin cookies: página vista, de qué sitio llega y
+     toques a WhatsApp, «Llamar» y al enviar el cotizador o el formulario. */
+  const track = (data) => {
+    try {
+      const body = JSON.stringify(Object.assign({ id: visitId }, data));
+      if (navigator.sendBeacon && navigator.sendBeacon('api/evento.php', new Blob([body], { type: 'application/json' }))) return;
+      fetch('api/evento.php', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body, keepalive: true }).catch(() => {});
+    } catch (e) { /* sin red: no se cuenta */ }
+  };
+  window.paraisosTrack = track;
+
+  const ruta = location.pathname.split('/').pop();
+  const pagina = ruta === 'nosotros.html' ? 'nosotros' : ruta === 'la-tienda.html' ? 'la-tienda' : 'index';
+  let ref = '';
+  try { ref = document.referrer ? new URL(document.referrer).hostname : ''; } catch (e) { /* referrer raro */ }
+  track({ t: 'vista', p: pagina, r: ref });
+
+  const lugar = (a) => {
+    if (a.closest('.navbar')) return 'menu';
+    if (a.closest('.float-wa')) return 'flotante';
+    if (a.closest('.sticky-cta')) return 'barra';
+    if (a.closest('footer')) return 'pie';
+    const s = a.closest('section[id]');
+    return s ? s.id.replace(/[^a-z-]/g, '').slice(0, 24) || 'otro' : 'otro';
+  };
+  // Fase de burbuja: si el cotizador cancela el envío (falta un dato), no se cuenta
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest && e.target.closest('a[href]');
+    if (!a || e.defaultPrevented) return;
+    const href = a.getAttribute('href') || '';
+    if (href.startsWith('tel:')) { track({ t: 'tel', l: lugar(a) }); return; }
+    if (!/^https:\/\/wa\.me\//.test(href)) return;
+    if (a.id === 'wizSend') {
+      let d = '';
+      try { d = ((new URL(a.href).searchParams.get('text') || '').match(/Destino: ([^\n]+)/) || [])[1] || ''; } catch (err) { /* sin destino */ }
+      track({ t: 'cot', d });
+    }
+    track({ t: 'wa', l: lugar(a) });
+  });
 })();

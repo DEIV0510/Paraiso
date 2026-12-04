@@ -72,6 +72,10 @@ html {
 }
 /* Con el menú de celular abierto la página no se desplaza detrás */
 html.menu-open { overflow: hidden; }
+/* Panel /admin: con la cinta o la barra de celular apagadas, sus alturas
+   valen 0 (html.clase gana a :root, también dentro de los @media) */
+html.sin-cinta { --topbar-h: 0px; }
+html.sin-barra { --sticky-h: 0px; }
 
 /* El atributo [hidden] gana sobre cualquier display de componente. */
 [hidden] { display: none !important; }

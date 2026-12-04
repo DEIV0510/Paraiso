@@ -53,6 +53,22 @@ window.PARAISOS_DATA = {
   ]
 };
 
+/* Cambios del panel /admin: número de WhatsApp y tarifas (pagina.php deja
+   un bloque JSON en la página solo si difieren de los de arriba) */
+(function ajustesDelPanel() {
+  const el = document.getElementById('paraisosAjustes');
+  if (!el) return;
+  let a = null;
+  try { a = JSON.parse(el.textContent); } catch (e) { return; }
+  if (!a) return;
+  if (/^\d{11,15}$/.test(a.whatsapp || '')) window.PARAISOS_DATA.whatsapp = a.whatsapp;
+  if (a.tarifas) {
+    window.PARAISOS_DATA.destinos.forEach((d) => {
+      if (Object.prototype.hasOwnProperty.call(a.tarifas, d.id)) d.precio = a.tarifas[d.id] || null;
+    });
+  }
+})();
+
 const $  = (s, c=document) => c.querySelector(s);
 const $$ = (s, c=document) => Array.from(c.querySelectorAll(s));
 const D = window.PARAISOS_DATA;
@@ -377,6 +393,7 @@ window.PARAISOS_MAP = (function mapUI() {
     ];
     if (msg) lines.push(`Mensaje: ${msg}`);
     const url = `https://wa.me/${D.whatsapp}?text=${encodeURIComponent(lines.join('\n'))}`;
+    if (window.paraisosTrack) window.paraisosTrack({ t: 'frm', d: destino });
     // Con 'noopener' window.open devuelve null: se corta el opener a mano
     const w = window.open(url, '_blank');
     if (w) w.opener = null;

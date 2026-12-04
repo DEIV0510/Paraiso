@@ -1,6 +1,6 @@
 # PARAISOS en cPanel (LiteSpeed): redirecciones, caché y seguridad del sitio.
 
-DirectoryIndex index.html
+DirectoryIndex index.html index.php
 Options -Indexes
 
 <IfModule mod_rewrite.c>
@@ -13,10 +13,19 @@ Options -Indexes
 
   # El Piqueteadero está oculto mientras se confirma su información
   RewriteRule ^el-piqueteadero(\.html)?$ / [L,R=302]
+
+  # Las 3 páginas las arma pagina.php con los ajustes del panel /admin
+  # (sin ajustes guardados salen idénticas a los .html)
+  RewriteRule ^(index\.html)?$ pagina.php?__pg=index [L,QSA]
+  RewriteRule ^nosotros\.html$ pagina.php?__pg=nosotros [L,QSA]
+  RewriteRule ^la-tienda\.html$ pagina.php?__pg=la-tienda [L,QSA]
+
+  # Código interno del panel
+  RewriteRule ^admin/inc(/|$) - [F]
 </IfModule>
 
 # Archivos del servidor que no se publican
-<FilesMatch "^(php\.ini|\.user\.ini|\.cpanel\.yml|\.git.*)$">
+<FilesMatch "^(php\.ini|\.user\.ini|\.cpanel\.yml|\.git.*|dev-router\.php)$">
   Require all denied
 </FilesMatch>
 
