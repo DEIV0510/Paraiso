@@ -278,7 +278,7 @@ function vista_uso(int $rango): void
   $total = uso_total();
   echo '<div class="adm-total">
     <p class="adm-total__cifra"><strong data-total>' . num($total) . '</strong> <span data-total-txt>' . ($total === 1 ? 'visita' : 'visitas') . '</span> en total</p>
-    <p class="adm-total__nota">Todas las páginas vistas' . ($desde !== '' ? ' desde el ' . e(date('d/m/Y', (int) strtotime($desde))) : '') . '. Es el número que muestra el contador de la portada. Con la página abierta en este momento: <strong data-ahora>' . num(uso_personas_ahora()) . '</strong>.</p>
+    <p class="adm-total__nota">Todas las páginas vistas' . ($desde !== '' ? ' desde el ' . e(date('d/m/Y', (int) strtotime($desde))) : '') . '. Con la página abierta en este momento: <strong data-ahora>' . num(uso_personas_ahora()) . '</strong>.</p>
   </div>';
 
   echo '<nav class="adm-rangos" aria-label="Periodo">';

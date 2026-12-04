@@ -170,7 +170,7 @@ function uso_registrar(array $ev, string $ua, string $host_propio): bool
 }
 
 /* ---------- Total de visitas (páginas vistas desde que se cuenta) ----------
-   Lo muestra el contador de la portada: api/online.php lee uso/total.json. */
+   Solo lo ve el panel (api/online.php lo devuelve para refrescarlo). */
 function uso_total_ruta(): string
 {
   return uso_dir() . '/total.json';

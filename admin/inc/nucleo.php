@@ -160,7 +160,6 @@ function ajustes_defecto(): array
     ],
     'secciones' => [
       'cinta' => true,
-      'contador' => true,
       'mapa' => true,
       'asistente' => true,
       'servicios' => true,
@@ -196,7 +195,6 @@ function secciones_nombres(): array
 {
   return [
     'cinta' => ['Cinta superior', 'La franja que corre arriba con tarifas y datos (en las 3 páginas).'],
-    'contador' => ['Contador de visitas', 'La línea «N visitas a la página» de la portada.'],
     'mapa' => ['Mapa de destinos', 'El mapa 3D de Colombia del inicio.'],
     'asistente' => ['Cotizador', 'El asistente de 5 pasos y su enlace «Cotizar» del menú.'],
     'servicios' => ['Servicios', 'Ancestralidad, excursiones, alianzas y demás servicios.'],

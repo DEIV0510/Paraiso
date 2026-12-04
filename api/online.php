@@ -1,7 +1,7 @@
 <?php
 /* =====================================================================
-   PARAISOS — personas con la página abierta ahora mismo (para el panel)
-   y total de visitas (para el contador de la portada).
+   PARAISOS — personas con la página abierta ahora mismo y total de
+   visitas. Solo los muestra el panel /admin; la página no.
    Cada navegador manda un latido cada 25 s con un id aleatorio (sin
    cookies ni datos personales). Cuenta quien latió en los últimos 60 s.
    La IP solo se usa resumida con un hash que cambia cada día, para que
@@ -92,7 +92,7 @@ fflush($fh);
 flock($fh, LOCK_UN);
 fclose($fh);
 
-// Total de visitas para el contador de la portada (lo lleva admin/inc/uso.php)
+// Total de visitas para el panel (lo lleva admin/inc/uso.php)
 $total = null;
 $t = @file_get_contents($dir . '/uso/total.json');
 if ($t !== false) {
