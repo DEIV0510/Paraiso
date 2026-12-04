@@ -226,27 +226,26 @@
   const year = document.getElementById('year');
   if (year) year.textContent = String(new Date().getFullYear());
 
-  /* ---------- Personas viendo la página ahora ----------
+  /* ---------- Contador de visitas ----------
      Las 3 páginas mandan un latido a api/online.php cada 25 s mientras la
-     pestaña está a la vista; el número real se muestra donde exista
-     #enLinea, también con 1 sola persona (en singular). */
-  const online = document.getElementById('enLinea');
-  const onlineNum = online && online.querySelector('[data-online]');
-  const onlineLabel = online && online.querySelector('[data-online-label]');
+     pestaña está a la vista (así el panel sabe cuántos la tienen abierta).
+     La respuesta trae el total de visitas (páginas vistas desde que se
+     cuenta), que se muestra donde exista #enLinea. Si un latido falla, se
+     deja el último número. */
+  const contador = document.getElementById('enLinea');
+  const contadorNum = contador && contador.querySelector('[data-total]');
+  const contadorTxt = contador && contador.querySelector('[data-total-txt]');
   let visitId = '';
   try { visitId = localStorage.getItem('paraisos_vid') || ''; } catch (e) { /* sin almacenamiento */ }
   if (!/^[a-f0-9]{24}$/.test(visitId)) {
     visitId = Array.from(crypto.getRandomValues(new Uint8Array(12)), (b) => b.toString(16).padStart(2, '0')).join('');
     try { localStorage.setItem('paraisos_vid', visitId); } catch (e) { /* sin almacenamiento */ }
   }
-  const showOnline = (n) => {
-    if (!online) return;
-    const ok = typeof n === 'number' && n >= 1;
-    if (ok) {
-      onlineNum.textContent = String(n);
-      if (onlineLabel) onlineLabel.textContent = n === 1 ? 'persona' : 'personas';
-    }
-    online.hidden = !ok;
+  const showTotal = (n) => {
+    if (!contador || !contadorNum || typeof n !== 'number' || n < 1) return;
+    contadorNum.textContent = n.toLocaleString('es-CO');
+    if (contadorTxt) contadorTxt.textContent = n === 1 ? 'visita' : 'visitas';
+    contador.hidden = false;
   };
   const beat = () => {
     if (document.hidden) return;
@@ -255,9 +254,10 @@
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ id: visitId }),
       cache: 'no-store',
-    }).then((r) => (r.ok ? r.json() : null)).then((d) => showOnline(d && d.online)).catch(() => showOnline(null));
+    }).then((r) => (r.ok ? r.json() : null)).then((d) => showTotal(d && d.total)).catch(() => {});
   };
-  beat();
+  // El primero, un momento después de anotar esta visita (más abajo)
+  setTimeout(beat, 600);
   setInterval(beat, 25000);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) beat(); });
   window.addEventListener('pagehide', () => {

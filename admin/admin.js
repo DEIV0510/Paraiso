@@ -59,18 +59,22 @@
     });
   });
 
-  /* ---------- Personas ahora ---------- */
+  /* ---------- Total de visitas y personas ahora ---------- */
   const ahora = document.querySelector('[data-ahora]');
-  const ahoraTxt = document.querySelector('[data-ahora-txt]');
+  const total = document.querySelector('[data-total]');
+  const totalTxt = document.querySelector('[data-total-txt]');
   if (ahora) {
     const leer = () => {
       if (document.hidden) return;
       fetch('../api/online.php', { cache: 'no-store' })
         .then((r) => (r.ok ? r.json() : null))
         .then((d) => {
-          if (!d || typeof d.online !== 'number') return;
-          ahora.textContent = String(d.online);
-          if (ahoraTxt) ahoraTxt.textContent = d.online === 1 ? 'persona tiene' : 'personas tienen';
+          if (!d) return;
+          if (typeof d.online === 'number') ahora.textContent = d.online.toLocaleString('es-CO');
+          if (total && typeof d.total === 'number') {
+            total.textContent = d.total.toLocaleString('es-CO');
+            if (totalTxt) totalTxt.textContent = d.total === 1 ? 'visita' : 'visitas';
+          }
         })
         .catch(() => {});
     };

@@ -6,7 +6,7 @@
    ===================================================================== */
 declare(strict_types=1);
 
-const ADMIN_VERSION = '20261204';
+const ADMIN_VERSION = '20261204b';
 
 function menu_admin(): array
 {
@@ -275,7 +275,11 @@ function vista_uso(int $rango): void
   $desde = uso_desde();
   titulo('Uso de la página', $desde !== '' ? 'Se cuenta desde el ' . date('d/m/Y', (int) strtotime($desde)) . '. No se cuentan robots ni tus visitas mientras tienes el panel abierto.' : 'Todavía no hay visitas registradas: se empiezan a contar desde hoy.');
 
-  echo '<div class="adm-ahora"><span class="adm-ahora__punto" aria-hidden="true"></span><p><strong data-ahora>' . num(uso_personas_ahora()) . '</strong> <span data-ahora-txt>' . (uso_personas_ahora() === 1 ? 'persona tiene' : 'personas tienen') . '</span> la página abierta ahora</p></div>';
+  $total = uso_total();
+  echo '<div class="adm-total">
+    <p class="adm-total__cifra"><strong data-total>' . num($total) . '</strong> <span data-total-txt>' . ($total === 1 ? 'visita' : 'visitas') . '</span> en total</p>
+    <p class="adm-total__nota">Todas las páginas vistas' . ($desde !== '' ? ' desde el ' . e(date('d/m/Y', (int) strtotime($desde))) : '') . '. Es el número que muestra el contador de la portada. Con la página abierta en este momento: <strong data-ahora>' . num(uso_personas_ahora()) . '</strong>.</p>
+  </div>';
 
   echo '<nav class="adm-rangos" aria-label="Periodo">';
   foreach ([1 => 'Hoy', 7 => '7 días', 30 => '30 días', 90 => '90 días'] as $k => $nombre) {
@@ -377,7 +381,7 @@ function vista_diseno(array $a): void
   $nombres = [
     'naranja' => ['Naranja', 'Botones principales y acentos.'],
     'azul' => ['Azul', 'Enlaces, detalles y el borde de foco del teclado.'],
-    'verde' => ['Verde', 'Detalles decorativos y el punto de «personas viendo».'],
+    'verde' => ['Verde', 'Detalles decorativos: líneas y bordes.'],
     'tinta' => ['Tinta', 'Texto y fondos oscuros (portada, pie de página).'],
   ];
   foreach ($nombres as $k => $n) {

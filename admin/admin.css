@@ -171,17 +171,15 @@ fieldset.adm-caja legend + * { clear: both; }
 .adm-msg--aviso { border-color: var(--naranja); }
 
 /* ---------- Uso ---------- */
-.adm-ahora {
-  display: flex; align-items: center; gap: .7rem;
-  margin: 0 0 1.25rem; padding: .9rem 1.1rem;
+.adm-total {
+  margin: 0 0 1.25rem; padding: 1.1rem 1.2rem 1.2rem;
   background: var(--superficie); border: 1px solid var(--linea);
 }
-.adm-ahora p { margin: 0; }
-.adm-ahora strong { font-family: var(--f-head); font-size: 1.15rem; }
-.adm-ahora__punto {
-  flex: none; width: 10px; height: 10px; border-radius: 50%;
-  background: var(--verde); box-shadow: 0 0 0 4px rgba(139, 195, 74, .25);
-}
+.adm-total p { margin: 0; }
+.adm-total__cifra { font: 700 1rem/1.2 var(--f-head); }
+.adm-total__cifra strong { font-size: 2.2rem; font-weight: 800; margin-right: .2rem; }
+.adm-total__nota { margin-top: .4rem !important; font-size: .85rem; color: var(--tinta-suave); }
+.adm-total__nota strong { color: var(--tinta); }
 
 .adm-rangos { display: flex; flex-wrap: wrap; gap: 0; margin: 0 0 1.25rem; }
 .adm-rangos a {

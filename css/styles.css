@@ -470,7 +470,7 @@ html.header-hidden .navbar { transform: translateY(calc(-100% - var(--topbar-h) 
 
 .hero__trust abbr { text-decoration: none; }
 
-/* Personas viendo la página ahora (número real de api/online.php) */
+/* Contador de visitas (total real de api/online.php) */
 .hero__online {
   display: flex; align-items: center; gap: .55rem;
   margin-top: .6rem;
@@ -481,14 +481,6 @@ html.header-hidden .navbar { transform: translateY(calc(-100% - var(--topbar-h) 
 }
 .hero__online[hidden] { display: none; }
 .hero__online strong { font-weight: 800; }
-/* Punto de estado: circular por naturaleza, fijo (sin pulso) */
-.hero__online-dot {
-  flex: none;
-  width: 8px; height: 8px;
-  border-radius: 50%;
-  background: var(--c-green);
-  box-shadow: 0 0 0 3px rgba(139,195,74,.3);
-}
 
 /* Hero con video (inicio): fondo oscuro desde el primer pintado, texto
    blanco sólido (sin transparencias que bajen el contraste) y el acento

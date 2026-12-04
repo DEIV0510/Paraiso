@@ -163,7 +163,59 @@ function uso_registrar(array $ev, string $ua, string $host_propio): bool
   fflush($fh);
   flock($fh, LOCK_UN);
   fclose($fh);
+  if ($tipo === 'vista') {
+    uso_total_sumar();
+  }
   return true;
+}
+
+/* ---------- Total de visitas (páginas vistas desde que se cuenta) ----------
+   Lo muestra el contador de la portada: api/online.php lee uso/total.json. */
+function uso_total_ruta(): string
+{
+  return uso_dir() . '/total.json';
+}
+
+/* Suma las vistas de todos los meses guardados */
+function uso_total_recalcular(): int
+{
+  $n = 0;
+  foreach (glob(uso_dir() . '/????-??.json') ?: [] as $f) {
+    $fh = @fopen($f, 'r');
+    if ($fh === false) {
+      continue;
+    }
+    flock($fh, LOCK_SH);
+    $d = json_decode((string) stream_get_contents($fh), true);
+    flock($fh, LOCK_UN);
+    fclose($fh);
+    foreach ((is_array($d) && isset($d['dias']) && is_array($d['dias']) ? $d['dias'] : []) as $dia) {
+      $n += is_array($dia) && isset($dia['vistas']) ? (int) $dia['vistas'] : 0;
+    }
+  }
+  return $n;
+}
+
+/* +1 al total; si el archivo aún no existe, lo arma con lo ya guardado
+   (que ya incluye esta vista) */
+function uso_total_sumar(): void
+{
+  $candado = @fopen(uso_dir() . '/total.lock', 'c');
+  if ($candado === false) {
+    return;
+  }
+  flock($candado, LOCK_EX);
+  $d = json_leer(uso_total_ruta(), []);
+  $n = isset($d['vistas']) ? (int) $d['vistas'] + 1 : uso_total_recalcular();
+  json_guardar(uso_total_ruta(), ['vistas' => $n]);
+  flock($candado, LOCK_UN);
+  fclose($candado);
+}
+
+function uso_total(): int
+{
+  $d = json_leer(uso_total_ruta(), []);
+  return isset($d['vistas']) ? (int) $d['vistas'] : uso_total_recalcular();
 }
 
 /* Borra las listas de ids de días anteriores (solo sirven para el día) */

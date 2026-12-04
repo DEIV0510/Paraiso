@@ -36,7 +36,7 @@ assets/videos/           hero-bg-h-1920 (pantallas grandes o retina), hero-bg-h-
                          en H.264 y AV1 (-av1). Fuentes: 2 tomas de Pixabay (356820 y 356815),
                          bucle de 14 s
 assets/data/             colombia.geo.json simplificado
-api/online.php           personas viendo la página ahora (PHP del hosting, sin base de datos)
+api/online.php           total de visitas (contador de la portada) y personas con la página abierta
 api/evento.php           recibe visitas y toques a WhatsApp, Llamar y Cotizar (estadísticas)
 api/tema.php             hoja con los colores elegidos en el panel
 pagina.php               sirve las 3 páginas con los ajustes del panel aplicados
@@ -45,16 +45,21 @@ css/aviso.css            página de «Volvemos pronto» del modo mantenimiento
 dev-router.php           solo local: imita el .htaccess con php -S (no se publica)
 ```
 
-### Personas viendo la página
+### Contador de visitas
 
-`js/nav.js` manda desde las 3 páginas un latido a `api/online.php` cada 25 s
-mientras la pestaña está a la vista (y avisa al cerrarla). El PHP cuenta quien
-latió en el último minuto y lo guarda en `/home/viajespa/paraisos-data/online.json`,
-fuera de `public_html`. Es el número real: sin cookies ni datos personales
-(cada navegador manda un id aleatorio; la IP solo se usa resumida con un hash
-que cambia cada día, para que una conexión no sume más de 4). No cuenta
-robots ni navegadores automáticos. La línea del hero (`#enLinea`) se ve en
-computador y celular desde 1 persona («1 persona viendo la página ahora»).
+La línea del hero (`#enLinea`) muestra el total de visitas: todas las páginas
+vistas (inicio, Nosotros y Tienda) desde que se empezó a contar, el
+2026-12-04. Cada página vista la anota `api/evento.php` (sin robots, sin las
+visitas de quien tiene el panel abierto y con un tope de 400 por conexión al
+día) y suma 1 en `/home/viajespa/paraisos-data/uso/total.json`. Si ese archivo
+falta, se rearma con las estadísticas de cada mes.
+
+`js/nav.js` manda además un latido a `api/online.php` cada 25 s mientras la
+pestaña está a la vista (y avisa al cerrarla). La respuesta trae el total para
+la portada, y el PHP guarda quién latió en el último minuto en `online.json`
+para que el panel muestre cuántos tienen la página abierta. Todo sin cookies ni
+datos personales (cada navegador manda un id aleatorio; la IP solo se usa
+resumida con un hash que cambia cada día).
 
 ## Panel de administración
 
