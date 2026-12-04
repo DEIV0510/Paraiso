@@ -140,6 +140,59 @@ function accion_tarifas(array $a): array
   return resultado(true, $nuevo, ['Tarifas y cinta guardadas. Ya se ven en la página.'], 'Tarifas y cinta', $avisos);
 }
 
+/* ------------------------- Reseñas de Google ------------------------- */
+function accion_resenas(array $a): array
+{
+  $msgs = [];
+  $nuevo = $a;
+  $cal = str_replace('.', ',', post_texto('calificacion', 4));
+  if (preg_match('/^[1-5]$/', $cal) === 1) {
+    $cal .= ',0';
+  }
+  $t = (string) preg_replace('/\D/', '', post_texto('total', 12));
+  $total = $t === '' ? 0 : min(1000000, (int) $t);
+  if ($cal !== '' && (preg_match('/^[1-5],\d$/', $cal) !== 1 || $cal > '5,0')) {
+    $msgs[] = 'La calificación debe ser un número de 1 a 5, como 4,9.';
+  }
+  if (($cal === '') !== ($total === 0)) {
+    $msgs[] = 'Escribe la calificación y el número de reseñas de la ficha, o deja los dos vacíos.';
+  }
+  $lista = [];
+  for ($i = 1; $i <= RESENAS_MAX; $i++) {
+    $nombre = post_texto('nombre_' . $i, 60);
+    $texto = post_texto('texto_' . $i, 600);
+    if ($nombre === '' && $texto === '') {
+      continue;
+    }
+    if ($nombre === '') {
+      $msgs[] = 'Reseña ' . $i . ': falta el nombre de quien la escribió.';
+    }
+    if (largo($texto) < 3) {
+      $msgs[] = 'Reseña ' . $i . ': falta el texto. Las reseñas que en Google solo tienen estrellas no se copian.';
+    }
+    $est = (int) post_texto('estrellas_' . $i, 1);
+    $lista[] = [
+      'nombre' => $nombre,
+      'estrellas' => $est >= 1 && $est <= 5 ? $est : 5,
+      'fecha' => post_texto('fecha_' . $i, 30),
+      'texto' => $texto,
+    ];
+  }
+  if ($total > 0 && count($lista) > $total) {
+    $msgs[] = 'Copiaste ' . count($lista) . ' reseñas, pero escribiste que la ficha tiene ' . num($total) . '. Revisa el número de reseñas.';
+  }
+  $nuevo['resenas'] = ['calificacion' => $cal, 'total' => $total, 'lista' => $lista];
+  if ($msgs) {
+    return resultado(false, $nuevo, $msgs);
+  }
+  $avisos = [];
+  if ($lista && !$a['secciones']['resenas']) {
+    $avisos[] = 'La sección de reseñas está apagada en «Diseño y secciones»: enciéndela para que se vea en la página.';
+  }
+  $ok = $lista ? 'Reseñas guardadas. Ya se ven en el inicio, después de «Quiénes somos».' : 'Guardado. Sin reseñas copiadas, la sección no aparece en la página.';
+  return resultado(true, $nuevo, [$ok], 'Reseñas de Google', $avisos);
+}
+
 /* ---------------------- Colores y secciones ---------------------- */
 function accion_diseno(array $a): array
 {

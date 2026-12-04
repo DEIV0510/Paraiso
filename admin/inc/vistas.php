@@ -6,7 +6,7 @@
    ===================================================================== */
 declare(strict_types=1);
 
-const ADMIN_VERSION = '20261204d';
+const ADMIN_VERSION = '20261204e';
 
 function menu_admin(): array
 {
@@ -14,6 +14,7 @@ function menu_admin(): array
     'uso' => 'Uso de la página',
     'contenido' => 'Textos y contacto',
     'tarifas' => 'Tarifas y cinta',
+    'resenas' => 'Reseñas de Google',
     'diseno' => 'Diseño y secciones',
     'mantenimiento' => 'Mantenimiento',
     'historial' => 'Historial',
@@ -371,6 +372,53 @@ function vista_tarifas(array $a): void
   echo '<div class="adm-acciones"><button class="adm-btn" type="submit">Guardar cambios</button></div></form>';
 }
 
+/* -------------------------- Reseñas de Google -------------------------- */
+
+function vista_resenas(array $a): void
+{
+  $r = $a['resenas'];
+  titulo('Reseñas de Google', 'Las reseñas que copies aquí salen en el inicio, después de «Quiénes somos», con un enlace a la ficha de Google para que cualquiera las compruebe.');
+  if (!$a['secciones']['resenas']) {
+    echo '<p class="adm-msg adm-msg--aviso">La sección está apagada en «Diseño y secciones»: lo que guardes aquí no se ve hasta que la enciendas.</p>';
+  }
+
+  echo '<section class="adm-caja"><h2>Conseguir más reseñas</h2>
+  <p class="adm-ayuda">Manda este enlace por WhatsApp a cada cliente cuando termine su viaje: abre Google directo en la ventana para calificar a PARAISOS.</p>
+  <div class="adm-enlace">
+    <input type="text" id="f_enlace_resena" value="' . e(google_enlace_resena()) . '" readonly aria-label="Enlace para pedir reseñas" />
+    <button class="adm-btn adm-btn--sec" type="button" data-copiar="f_enlace_resena">Copiar enlace</button>
+  </div>
+  <p class="adm-enlace__ver"><a href="' . e(google_enlace_ficha()) . '" target="_blank" rel="noopener">Ver la ficha de PARAISOS en Google Maps</a></p>
+  </section>';
+
+  form_abrir('resenas', 'resenas');
+  echo '<fieldset class="adm-caja"><legend>Calificación de la ficha</legend>
+  <p class="adm-ayuda">Cópiala de la ficha en Google Maps, por ejemplo 4,9 y 23 reseñas. Si dejas los dos vacíos, la página no muestra el resumen.</p>
+  <div class="adm-tarifas">';
+  campo('calificacion', 'Calificación (de 1 a 5)', $r['calificacion'], '', 'inputmode="decimal" maxlength="3" placeholder="4,9" autocomplete="off"');
+  campo('total', 'Número de reseñas en Google', $r['total'] > 0 ? num($r['total']) : '', '', 'inputmode="numeric" maxlength="9" autocomplete="off" data-precio');
+  echo '</div></fieldset>';
+
+  echo '<fieldset class="adm-caja"><legend>Reseñas que se muestran</legend>
+  <p class="adm-ayuda">Hasta ' . RESENAS_MAX . '. Cópialas tal como están en Google, con el nombre de quien la escribió: no cambies ni inventes ninguna, cualquiera puede comprobarlas. Las que en Google solo tienen estrellas no se copian. En la fecha escribe el mes y el año (Google dice «hace 2 meses»). Para quitar una, borra su nombre y su texto.</p>';
+  $vacia = ['nombre' => '', 'estrellas' => 5, 'fecha' => '', 'texto' => ''];
+  for ($i = 0; $i < RESENAS_MAX; $i++) {
+    $x = isset($r['lista'][$i]) ? $r['lista'][$i] : $vacia;
+    $n = (string) ($i + 1);
+    echo '<div class="adm-resena"><h3>Reseña ' . $n . '</h3><div class="adm-resena__datos">';
+    campo('nombre_' . $n, 'Nombre', $x['nombre'], '', 'maxlength="60" autocomplete="off"');
+    echo '<div class="adm-campo"><label for="f_estrellas_' . $n . '">Estrellas</label><select id="f_estrellas_' . $n . '" name="estrellas_' . $n . '">';
+    for ($k = 5; $k >= 1; $k--) {
+      echo '<option value="' . $k . '"' . ((int) $x['estrellas'] === $k ? ' selected' : '') . '>' . $k . ' de 5</option>';
+    }
+    echo '</select></div>';
+    campo('fecha_' . $n, 'Fecha', $x['fecha'], '', 'maxlength="30" placeholder="mes y año" autocomplete="off"');
+    echo '</div><div class="adm-campo"><label for="f_texto_' . $n . '">Texto de la reseña</label><textarea id="f_texto_' . $n . '" name="texto_' . $n . '" rows="3" maxlength="600">' . e($x['texto']) . '</textarea></div></div>';
+  }
+  echo '</fieldset>';
+  echo '<div class="adm-acciones"><button class="adm-btn" type="submit">Guardar reseñas</button></div></form>';
+}
+
 /* ------------------------ Diseño y secciones ------------------------ */
 
 function vista_diseno(array $a): void
@@ -455,7 +503,7 @@ function vista_historial(): void
     echo '</tbody></table>';
   }
   echo '</section>';
-  form_abrir('historial', 'todo_original', '¿Volver TODO a como estaba la página al principio? Textos, tarifas, colores y secciones.');
+  form_abrir('historial', 'todo_original', '¿Volver TODO a como estaba la página al principio? Textos, tarifas, colores, secciones y reseñas.');
   echo '<div class="adm-acciones"><button class="adm-btn adm-btn--sec" type="submit">Volver todo a como estaba al principio</button></div></form>';
 }
 

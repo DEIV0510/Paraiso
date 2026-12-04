@@ -80,6 +80,11 @@ function render_aplicar(string $html, array $a, string $pagina): string
     $html = html_clase($html, 'sin-barra');
   }
 
+  /* Reseñas de Google (las copia el dueño en el panel; sin reseñas, nada) */
+  if ($pagina === 'index' && $a['secciones']['resenas'] && $a['resenas']['lista']) {
+    $html = marca_poner($html, 's:resenas', resenas_html($a['resenas']));
+  }
+
   /* Portada del inicio */
   foreach (['kicker', 'titulo', 'acento', 'subtitulo'] as $k) {
     if ($a['inicio'][$k] !== $d['inicio'][$k]) {
@@ -167,6 +172,37 @@ function render_aplicar(string $html, array $a, string $pagina): string
   }
 
   return $html;
+}
+
+/* Sección «Opiniones en Google» del inicio. Cada reseña enlaza a la ficha
+   para que cualquiera la compruebe. Todo el texto pasa por e(). */
+function resenas_html(array $r): string
+{
+  $h = "\n  <section id=\"resenas\" class=\"resenas\" aria-labelledby=\"resTitle\">\n    <div class=\"container\">\n"
+    . "      <header class=\"section-head section-head--compact resenas__head\">\n"
+    . "        <h2 id=\"resTitle\" class=\"section-title\">Opiniones en Google</h2>\n";
+  if ($r['total'] > 0) {
+    $h .= '        <p class="resenas__resumen"><strong>' . e($r['calificacion']) . '</strong>'
+      . '<svg class="icon" aria-hidden="true"><use href="#ico-star"/></svg><span class="sr-only"> de 5.</span>'
+      . '<span>' . number_format($r['total'], 0, ',', '.') . ' ' . ($r['total'] === 1 ? 'reseña' : 'reseñas') . ' en Google</span></p>' . "\n";
+  }
+  $h .= "      </header>\n      <ul class=\"resenas__lista\">\n";
+  foreach ($r['lista'] as $x) {
+    $est = '';
+    for ($i = 1; $i <= 5; $i++) {
+      $est .= '<svg class="icon' . ($i > $x['estrellas'] ? ' is-vacia' : '') . '" aria-hidden="true"><use href="#ico-star"/></svg>';
+    }
+    $h .= '        <li class="resena">'
+      . '<p class="resena__estrellas">' . $est . '<span class="sr-only">' . $x['estrellas'] . ' de 5 estrellas</span></p>'
+      . '<blockquote class="resena__texto"><p>' . e($x['texto']) . '</p></blockquote>'
+      . '<p class="resena__autor"><strong>' . e($x['nombre']) . '</strong>' . ($x['fecha'] !== '' ? '<span>' . e($x['fecha']) . '</span>' : '') . '</p>'
+      . "</li>\n";
+  }
+  $h .= "      </ul>\n      <p class=\"resenas__acciones\">"
+    . '<a class="btn btn--ghost" href="' . e(google_enlace_ficha()) . '" target="_blank" rel="noopener">Ver las reseñas en Google</a>'
+    . '<a class="resenas__escribir" href="' . e(google_enlace_resena()) . '" target="_blank" rel="noopener">¿Ya viajaste con nosotros? Escribe tu reseña</a>'
+    . "</p>\n    </div>\n  </section>";
+  return $h;
 }
 
 /* Página de «volvemos pronto» del modo mantenimiento */

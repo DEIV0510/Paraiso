@@ -110,6 +110,7 @@ if ($accion !== '') {
     $acciones = [
       'contenido' => 'accion_contenido',
       'tarifas' => 'accion_tarifas',
+      'resenas' => 'accion_resenas',
       'diseno' => 'accion_diseno',
       'colores_originales' => 'accion_colores_originales',
       'mantenimiento' => 'accion_mantenimiento',
@@ -140,6 +141,9 @@ switch ($s) {
     break;
   case 'tarifas':
     vista_tarifas($a);
+    break;
+  case 'resenas':
+    vista_resenas($a);
     break;
   case 'diseno':
     vista_diseno($a);

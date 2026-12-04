@@ -82,6 +82,26 @@
     document.addEventListener('visibilitychange', leer);
   }
 
+  /* ---------- Copiar el enlace para pedir reseñas ---------- */
+  document.querySelectorAll('[data-copiar]').forEach((b) => {
+    const campo = document.getElementById(b.getAttribute('data-copiar'));
+    if (!campo) return;
+    const texto = b.textContent;
+    const listo = () => {
+      b.textContent = 'Copiado';
+      setTimeout(() => { b.textContent = texto; }, 2000);
+    };
+    b.addEventListener('click', () => {
+      campo.focus();
+      campo.select();
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(campo.value).then(listo, () => {});
+      } else {
+        try { if (document.execCommand('copy')) listo(); } catch (e) { /* queda seleccionado para copiar a mano */ }
+      }
+    });
+  });
+
   /* ---------- Tarifas: 999000 → 999.000 ---------- */
   document.querySelectorAll('input[data-precio]').forEach((inp) => {
     inp.addEventListener('blur', () => {

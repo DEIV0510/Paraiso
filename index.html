@@ -47,7 +47,7 @@
   <!-- Fuentes autoalojadas: se precargan las dos que pintan el primer pliegue -->
   <link rel="preload" href="assets/fonts/montserrat-var-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="assets/fonts/poppins-400-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="css/fonts.css?v=20261204d" />
+  <link rel="stylesheet" href="css/fonts.css?v=20261204e" />
 
   <!-- Póster del hero: vertical en celular, horizontal en el resto (la
        tableta vertical lo recorta al centro, igual que su video 3:4). Mismas
@@ -57,8 +57,8 @@
   <link rel="preload" as="image" href="assets/images/hero-poster-h-1600.webp" media="(min-width: 540.02px), (orientation: landscape)" />
 
   <!-- Estilos propios -->
-  <link rel="stylesheet" href="css/styles.css?v=20261204d" />
-  <link rel="stylesheet" href="css/components.css?v=20261204d" />
+  <link rel="stylesheet" href="css/styles.css?v=20261204e" />
+  <link rel="stylesheet" href="css/components.css?v=20261204e" />
 
   <!-- «js» activa los realces que dependen de JS; si se entra con #ancla, todas
        las secciones se pintan completas para que el salto caiga en su sitio -->
@@ -103,7 +103,7 @@
           "addressRegion": "Putumayo",
           "addressCountry": "CO"
         },
-        "hasMap": "https://www.google.com/maps/search/?api=1&query=calle+11+%23+9-146+barrio+progreso+mocoa+putumayo+colombia",
+        "hasMap": "https://www.google.com/maps/search/?api=1&query=calle+11+%23+9-146+barrio+progreso+mocoa+putumayo+colombia&query_place_id=ChIJKZOBz4SyKI4RbcGT10h5JYs",
         "openingHoursSpecification": [{
           "@type": "OpeningHoursSpecification",
           "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
@@ -116,7 +116,7 @@
           { "@type": "State", "name": "Putumayo" },
           { "@type": "Country", "name": "Colombia" }
         ],
-        "sameAs": ["https://www.facebook.com/viajesparaisos/"]
+        "sameAs": ["https://www.facebook.com/viajesparaisos/", "https://maps.google.com/?cid=10026553499171668333"]
       },
       {
         "@type": "WebSite",
@@ -182,6 +182,7 @@
       <symbol id="ico-mail" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></symbol>
       <symbol id="ico-facebook" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></symbol>
       <symbol id="ico-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></symbol>
+      <symbol id="ico-star" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></symbol>
 
       <!-- nosotros (guías con tarjeta profesional y crédito) y visor de la galería -->
       <symbol id="ico-wallet" viewBox="0 0 24 24"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></symbol>
@@ -854,6 +855,12 @@
     </div>
   </section><!--/s:quienes-->
 
+  <!-- ====== OPINIONES EN GOOGLE ======
+       Vacío a propósito: pagina.php pone aquí las reseñas reales que el
+       dueño copia en el panel (admin > Reseñas de Google). Sin reseñas no
+       sale nada. -->
+  <!--s:resenas--><!--/s:resenas-->
+
   <!-- ====== TIENDA (franja hacia la-tienda.html) ======
        Texto del Portafolio 2026; sin precios ni catálogo. -->
   <!--s:tienda--><section id="tienda" class="tienda-teaser" aria-labelledby="tiendaTeaserTitle">
@@ -941,7 +948,7 @@
             <div>
               <strong>Dirección</strong>
               <span>Calle 11 Nro 9-146, Barrio Progreso, Mocoa, Putumayo</span>
-              <a href="https://www.google.com/maps/search/?api=1&amp;query=calle+11+%23+9-146+barrio+progreso+mocoa+putumayo+colombia" target="_blank" rel="noopener">Ver en Google Maps</a>
+              <a href="https://www.google.com/maps/search/?api=1&amp;query=calle+11+%23+9-146+barrio+progreso+mocoa+putumayo+colombia&amp;query_place_id=ChIJKZOBz4SyKI4RbcGT10h5JYs" target="_blank" rel="noopener">Ver en Google Maps</a>
             </div>
           </li>
           <li>
@@ -959,6 +966,10 @@
           <li>
             <span class="contact__ico" aria-hidden="true"><svg class="icon"><use href="#ico-facebook"/></svg></span>
             <div><strong>Facebook</strong><a href="https://www.facebook.com/viajesparaisos/" target="_blank" rel="noopener">/viajesparaisos</a></div>
+          </li>
+          <li>
+            <span class="contact__ico" aria-hidden="true"><svg class="icon"><use href="#ico-star"/></svg></span>
+            <div><strong>Reseñas en Google</strong><a href="https://search.google.com/local/writereview?placeid=ChIJKZOBz4SyKI4RbcGT10h5JYs" target="_blank" rel="noopener">Escribe tu reseña</a></div>
           </li>
           <li>
             <span class="contact__ico" aria-hidden="true"><svg class="icon"><use href="#ico-clock"/></svg></span>
@@ -1087,9 +1098,9 @@
   <!--s:contador--><p class="visitas visitas--video" id="visitas" hidden><strong data-total>0</strong> <span data-total-txt>visitas</span> a la página</p><!--/s:contador-->
 
   <!-- Scripts propios -->
-  <script src="js/nav.js?v=20261204d" defer></script>
-  <script src="js/main.js?v=20261204d" defer></script>
-  <script src="js/colombia-map-3d.js?v=20261204d" defer></script>
-  <script src="js/wizard.js?v=20261204d" defer></script>
+  <script src="js/nav.js?v=20261204e" defer></script>
+  <script src="js/main.js?v=20261204e" defer></script>
+  <script src="js/colombia-map-3d.js?v=20261204e" defer></script>
+  <script src="js/wizard.js?v=20261204e" defer></script>
 </body>
 </html>

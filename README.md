@@ -71,6 +71,31 @@ si ya llegó al mínimo. Todo sin cookies ni datos personales (cada navegador
 manda un id aleatorio; la IP solo se usa resumida con un hash que cambia cada
 día).
 
+### Reseñas de Google
+
+Ficha de PARAISOS en Google Maps: place_id `ChIJKZOBz4SyKI4RbcGT10h5JYs`
+(cid 10026553499171668333), constante `GOOGLE_PLACE_ID` en
+`admin/inc/nucleo.php`. El 2026-12-04 tenía 1 reseña (5 estrellas, sin texto).
+
+- **Sección «Opiniones en Google»** del inicio, después de «Quiénes somos»:
+  en `index.html` es solo la marca vacía `<!--s:resenas--><!--/s:resenas-->`
+  y `pagina.php` la llena con las reseñas que el dueño copia en el panel
+  («Reseñas de Google»: calificación y número de la ficha, y hasta 6 reseñas
+  con nombre, estrellas, mes y texto). Sin reseñas copiadas no sale nada. Trae
+  los botones «Ver las reseñas en Google» (la ficha) y «Escribe tu reseña».
+- **Pedir reseñas**: el panel muestra el enlace
+  `https://search.google.com/local/writereview?placeid=…` con un botón para
+  copiarlo y mandarlo por WhatsApp a cada cliente. El mismo enlace está fijo en
+  el contacto del inicio («Reseñas en Google · Escribe tu reseña»).
+- «Ver en Google Maps» del contacto y `hasMap` de los datos para Google llevan
+  `query_place_id`, así abren la ficha del negocio y no solo la dirección.
+  `sameAs` incluye el enlace de la ficha.
+
+Las reseñas se copian a mano a propósito: la API de Google (Places) pide una
+cuenta de Google Cloud con facturación y no deja guardar reseñas en el sitio.
+No se marcan con `aggregateRating`: Google no muestra estrellas para reseñas
+del propio negocio.
+
 ## Panel de administración
 
 https://viajesparaisos.com/admin/ (Google no lo indexa). Secciones:
@@ -85,9 +110,11 @@ https://viajesparaisos.com/admin/ (Google no lo indexa). Secciones:
   datos para Google.
 - **Tarifas y cinta**: tarifas «desde» (vacío = «Precio por WhatsApp») en
   tarjetas, mapa, cotizador y Putumayo; frases de la cinta superior.
+- **Reseñas de Google**: enlace para pedir reseñas a los clientes y las
+  reseñas reales que salen en el inicio (ver «Reseñas de Google» arriba).
 - **Diseño y secciones**: 4 colores de marca (no deja guardar combinaciones
   ilegibles), encender o apagar cinta, contador de visitas, mapa, cotizador,
-  servicios, quiénes somos, tienda, galería, preguntas, botón de WhatsApp y
+  servicios, quiénes somos, reseñas, tienda, galería, preguntas, botón de WhatsApp y
   barra del celular, y desde cuántas visitas aparece el contador.
 - **Mantenimiento**: aviso de «Volvemos pronto» con WhatsApp (código 503).
 - **Historial**: copia de cada cambio (las últimas 40) y «volver todo a como
@@ -97,7 +124,8 @@ https://viajesparaisos.com/admin/ (Google no lo indexa). Secciones:
 Cómo funciona: `.htaccess` manda `/`, `nosotros.html` y `la-tienda.html` a
 `pagina.php`, que lee el HTML y aplica los ajustes sobre marcas en comentarios
 (`<!--s:galeria-->`, `<!--e:hero_titulo-->`, `<!--t:huila-->`,
-`<!--l:cinta-->`). Sin ajustes, la página sale idéntica al archivo, y si algo
+`<!--l:cinta-->`; `<!--s:resenas-->` va vacía y la llena el panel). Sin
+ajustes, la página sale idéntica al archivo, y si algo
 falla sirve el HTML tal cual. **Si editas los HTML a mano, no borres esas
 marcas.** Los datos de contacto se cambian buscando el texto original exacto.
 

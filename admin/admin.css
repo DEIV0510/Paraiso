@@ -144,6 +144,27 @@ fieldset.adm-caja legend + * { clear: both; }
 .adm-tarifas .adm-campo { margin: 0; }
 .adm-tarifas input::placeholder { color: var(--tinta-suave); opacity: 1; }
 
+/* Reseñas de Google */
+.adm-enlace { display: flex; gap: .6rem; }
+.adm-enlace input {
+  flex: 1; min-width: 0; min-height: 44px; padding: .6rem .8rem;
+  border: 1px solid var(--linea-fuerte); border-radius: 0; background: var(--fondo);
+  color: var(--tinta); font: 400 .88rem var(--f-body);
+}
+.adm-enlace__ver { margin: .9rem 0 0; font-size: .9rem; }
+.adm-enlace__ver a { color: var(--azul); font-weight: 600; }
+.adm-resena { padding: 1.1rem 0 1.2rem; border-top: 1px solid var(--linea); }
+.adm-resena:last-child { padding-bottom: 0; }
+.adm-resena h3 { margin: 0 0 .8rem; font: 700 .95rem var(--f-head); }
+.adm-resena__datos { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1.4fr); gap: 0 1rem; }
+.adm-resena__datos .adm-campo { margin-bottom: 1.1rem; }
+.adm-campo select {
+  width: 100%; min-height: 44px; padding: .6rem .8rem;
+  border: 1px solid var(--linea-fuerte); border-radius: 0; background: #fff;
+  color: var(--tinta); font: 400 .95rem var(--f-body);
+}
+.adm-campo select:focus { border-color: var(--azul); }
+
 .adm-checks { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: .6rem 1.5rem; }
 .adm-check { display: flex; gap: .7rem; align-items: flex-start; padding: .55rem 0; }
 .adm-check input { flex: none; width: 20px; height: 20px; margin: .15rem 0 0; accent-color: var(--tinta); }
@@ -296,6 +317,8 @@ body.adm--acceso { display: grid; place-items: center; min-height: 100vh; paddin
   .adm-muestra { grid-template-columns: 1fr; }
 }
 @media (max-width: 560px) {
+  .adm-resena__datos { grid-template-columns: minmax(0, 1fr); }
+  .adm-enlace { flex-direction: column; }
   .adm-top { padding: .5rem .75rem; }
   .adm-top__marca span { display: none; }
   /* Una sola fila (el menú de pestañas va fijo justo debajo, a 64 px) */

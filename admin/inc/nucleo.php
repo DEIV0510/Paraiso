@@ -113,6 +113,26 @@ function es_robot(string $ua): bool
   return $ua === '' || preg_match(ROBOTS_UA, $ua) === 1;
 }
 
+/* --------------------------- Ficha de Google --------------------------- */
+
+/* Ficha de PARAISOS en Google Maps (Cl. 11 #9-146, Mocoa). Si Google
+   llegara a cambiarla, el place_id nuevo se busca con el nombre en
+   developers.google.com/maps/documentation/places/web-service/place-id */
+const GOOGLE_PLACE_ID = 'ChIJKZOBz4SyKI4RbcGT10h5JYs';
+const RESENAS_MAX = 6;
+
+/* Abre Google directo en la ventana para calificar */
+function google_enlace_resena(): string
+{
+  return 'https://search.google.com/local/writereview?placeid=' . GOOGLE_PLACE_ID;
+}
+
+/* La ficha en Google Maps, con sus reseñas */
+function google_enlace_ficha(): string
+{
+  return 'https://www.google.com/maps/search/?api=1&query=PARAISOS%20Agencia%20de%20Viajes%20Mocoa&query_place_id=' . GOOGLE_PLACE_ID;
+}
+
 /* ----------------------------- Ajustes ----------------------------- */
 
 /* Lo que el sitio dice hoy en su HTML. Si un ajuste es igual a esto, la
@@ -165,6 +185,7 @@ function ajustes_defecto(): array
       'asistente' => true,
       'servicios' => true,
       'quienes' => true,
+      'resenas' => true,
       'tienda' => true,
       'galeria' => true,
       'faq' => true,
@@ -177,6 +198,13 @@ function ajustes_defecto(): array
     ],
     // El contador de visitas de la página aparece desde este total (0 = siempre)
     'contador_minimo' => 0,
+    // Reseñas reales que el dueño copia de su ficha de Google (sin reseñas
+    // la sección no sale). calificacion: '4,9' o vacía; total: 0 = sin resumen
+    'resenas' => [
+      'calificacion' => '',
+      'total' => 0,
+      'lista' => [],
+    ],
   ];
 }
 
@@ -203,6 +231,7 @@ function secciones_nombres(): array
     'asistente' => ['Cotizador', 'El asistente de 5 pasos y su enlace «Cotizar» del menú.'],
     'servicios' => ['Servicios', 'Ancestralidad, excursiones, alianzas y demás servicios.'],
     'quienes' => ['Quiénes somos (inicio)', 'El bloque del inicio. La página Nosotros sigue igual.'],
+    'resenas' => ['Reseñas de Google', 'La sección del inicio con las reseñas copiadas en «Reseñas de Google». Sin reseñas no aparece.'],
     'tienda' => ['Tienda', 'La franja del inicio, el enlace del menú y la página de la tienda.'],
     'galeria' => ['Galería', 'Las fotos del inicio.'],
     'faq' => ['Preguntas frecuentes', 'También sus datos para Google.'],
@@ -262,8 +291,40 @@ function ajustes_normalizar(array $g): array
   if (isset($g['contador_minimo']) && is_int($g['contador_minimo']) && $g['contador_minimo'] >= 0) {
     $a['contador_minimo'] = min(100000, $g['contador_minimo']);
   }
+  if (isset($g['resenas']) && is_array($g['resenas'])) {
+    $a['resenas'] = resenas_normalizar($g['resenas']);
+  }
   $a['actualizado'] = isset($g['actualizado']) && is_string($g['actualizado']) ? $g['actualizado'] : '';
   return $a;
+}
+
+/* Reseñas guardadas: solo las completas (nombre y texto), hasta RESENAS_MAX */
+function resenas_normalizar(array $r): array
+{
+  $n = ['calificacion' => '', 'total' => 0, 'lista' => []];
+  if (isset($r['calificacion'], $r['total']) && is_string($r['calificacion']) && is_int($r['total'])
+    && preg_match('/^[1-5],\d$/', $r['calificacion']) === 1 && $r['calificacion'] <= '5,0' && $r['total'] > 0) {
+    $n['calificacion'] = $r['calificacion'];
+    $n['total'] = min(1000000, $r['total']);
+  }
+  if (isset($r['lista']) && is_array($r['lista'])) {
+    foreach ($r['lista'] as $x) {
+      if (!is_array($x) || !isset($x['nombre'], $x['texto']) || !is_string($x['nombre']) || !is_string($x['texto'])
+        || trim($x['nombre']) === '' || trim($x['texto']) === '') {
+        continue;
+      }
+      $n['lista'][] = [
+        'nombre' => recortar($x['nombre'], 60),
+        'estrellas' => isset($x['estrellas']) && is_int($x['estrellas']) ? max(1, min(5, $x['estrellas'])) : 5,
+        'fecha' => isset($x['fecha']) && is_string($x['fecha']) ? recortar($x['fecha'], 30) : '',
+        'texto' => recortar($x['texto'], 600),
+      ];
+      if (count($n['lista']) === RESENAS_MAX) {
+        break;
+      }
+    }
+  }
+  return $n;
 }
 
 /* Guarda los ajustes y deja copia en el historial (se conservan 40) */

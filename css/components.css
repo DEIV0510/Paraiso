@@ -1561,6 +1561,45 @@ html.lightbox-open { overflow: hidden; }
   color: var(--c-text-soft);
 }
 
+/* ============== OPINIONES EN GOOGLE ==============
+   Solo existe cuando el dueño copia reseñas reales en el panel (la arma
+   pagina.php). Tarjeta única del sitio: borde 1 px, sin sombra. */
+.resenas { padding: var(--gap-6) 0; background: #fff; border-bottom: 1px solid var(--c-line); }
+.resenas__resumen {
+  display: flex; flex-wrap: wrap; align-items: center; gap: .4rem;
+  margin: 0; font-size: 1.0625rem; color: var(--c-text);
+}
+.resenas__resumen strong { font-family: var(--f-head); font-size: 1.5rem; font-weight: 800; line-height: 1; }
+.resenas__resumen .icon { width: 1.25rem; height: 1.25rem; margin-right: .35rem; }
+.resenas__resumen .icon,
+.resena__estrellas .icon { fill: var(--c-orange-dark); stroke: none; }
+.resenas__lista {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.25rem;
+}
+.resena {
+  display: flex; flex-direction: column; gap: .9rem;
+  padding: 1.5rem; background: #fff; border: 1px solid var(--c-line);
+}
+.resena__estrellas { display: flex; gap: .2rem; margin: 0; }
+.resena__estrellas .icon { width: 1.1rem; height: 1.1rem; }
+.resena__estrellas .icon.is-vacia { fill: none; stroke: var(--c-line-strong); stroke-width: 1.5; }
+.resena__texto { margin: 0; flex: 1; }
+.resena__texto p { color: var(--c-text); font-size: 1rem; line-height: 1.65; overflow-wrap: anywhere; }
+.resena__autor { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem .6rem; margin: 0; font-size: .9375rem; }
+.resena__autor strong { color: var(--c-text); font-weight: 700; }
+.resena__autor span { font-size: .875rem; }
+.resenas__acciones { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.75rem; margin: 2rem 0 0; }
+.resenas__escribir {
+  display: inline-block; padding: .6rem 0;
+  font-weight: 600; color: var(--c-blue-dark);
+  text-decoration: underline; text-underline-offset: 3px;
+}
+@media (max-width: 600px) {
+  .resenas__lista { grid-template-columns: minmax(0, 1fr); }
+  .resena { padding: 1.25rem; }
+}
+
 /* ============== FRANJA DE LA TIENDA (→ la-tienda.html) ==============
    Una franja corta: foto, título, una frase del portafolio y el enlace.
    Escritorio: foto | texto | botón. Celular: miniatura junto al título. */
@@ -1759,7 +1798,8 @@ html.lightbox-open { overflow: hidden; }
 #tienda    { --cis: 165px; }
 #galeria   { --cis: 868px; }
 #faq       { --cis: 378px; }
-#contacto  { --cis: 599px; }
+#resenas   { --cis: 443px; }   /* con 3 reseñas */
+#contacto  { --cis: 679px; }
 /* nosotros.html */
 #mision      { --cis: 354px; }
 #valores     { --cis: 288px; }
@@ -1773,13 +1813,14 @@ html.lightbox-open { overflow: hidden; }
 @media (max-width: 1199.98px) {
   #viajes { --cis: 889px; } #putumayo { --cis: 1233px; } #asistente { --cis: 680px; }
   #servicios { --cis: 966px; } #nosotros { --cis: 764px; } #galeria { --cis: 754px; }
-  #contacto { --cis: 664px; } #mision { --cis: 378px; } #politicas { --cis: 715px; }
+  #contacto { --cis: 744px; } #resenas { --cis: 501px; } #mision { --cis: 378px; } #politicas { --cis: 715px; }
   #experiencia { --cis: 248px; } #cotizar { --cis: 149px; } #productos { --cis: 1678px; }
 }
 @media (max-width: 768px) {
   #viajes { --cis: 1300px; } #putumayo { --cis: 1726px; } #asistente { --cis: 739px; }
   #servicios { --cis: 1088px; } #nosotros { --cis: 1315px; } #tienda { --cis: 312px; }
-  #galeria { --cis: 1049px; } #faq { --cis: 609px; } #contacto { --cis: 1147px; }
+  #galeria { --cis: 1049px; } #faq { --cis: 609px; } #contacto { --cis: 1224px; }
+  #resenas { --cis: 866px; }
   #mision { --cis: 664px; } #valores { --cis: 625px; } #politicas { --cis: 1389px; }
   #experiencia { --cis: 400px; } #cotizar { --cis: 258px; }
   #productos { --cis: 2631px; } #comprar { --cis: 413px; } #jornadas { --cis: 284px; }
