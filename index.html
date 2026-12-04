@@ -47,7 +47,7 @@
   <!-- Fuentes autoalojadas: se precargan las dos que pintan el primer pliegue -->
   <link rel="preload" href="assets/fonts/montserrat-var-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="assets/fonts/poppins-400-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="css/fonts.css?v=20261204e" />
+  <link rel="stylesheet" href="css/fonts.css?v=20261204f" />
 
   <!-- Póster del hero: vertical en celular, horizontal en el resto (la
        tableta vertical lo recorta al centro, igual que su video 3:4). Mismas
@@ -57,8 +57,8 @@
   <link rel="preload" as="image" href="assets/images/hero-poster-h-1600.webp" media="(min-width: 540.02px), (orientation: landscape)" />
 
   <!-- Estilos propios -->
-  <link rel="stylesheet" href="css/styles.css?v=20261204e" />
-  <link rel="stylesheet" href="css/components.css?v=20261204e" />
+  <link rel="stylesheet" href="css/styles.css?v=20261204f" />
+  <link rel="stylesheet" href="css/components.css?v=20261204f" />
 
   <!-- «js» activa los realces que dependen de JS; si se entra con #ancla, todas
        las secciones se pintan completas para que el salto caiga en su sitio -->
@@ -856,10 +856,25 @@
   </section><!--/s:quienes-->
 
   <!-- ====== OPINIONES EN GOOGLE ======
-       Vacío a propósito: pagina.php pone aquí las reseñas reales que el
-       dueño copia en el panel (admin > Reseñas de Google). Sin reseñas no
-       sale nada. -->
-  <!--s:resenas--><!--/s:resenas-->
+       «Escribe tu reseña en Google» abre la ventana de Google para calificar
+       a PARAISOS: la reseña queda publicada en la ficha de Google (con la
+       cuenta de Google de quien la escribe). pagina.php llena r:resumen
+       (calificación de la ficha) y r:lista (reseñas copiadas en el panel);
+       el número de visitas lo pone nav.js. -->
+  <!--s:resenas--><section id="resenas" class="resenas" aria-labelledby="resTitle">
+    <div class="container">
+      <header class="section-head section-head--compact">
+        <h2 id="resTitle" class="section-title">Opiniones en Google</h2>
+        <p class="section-sub">¿Ya viajaste con PARAISOS? Califícanos en Google: tu reseña se publica en nuestra ficha y ayuda a otros viajeros a decidir.</p>
+      </header>
+      <div class="resenas__datos"><!--r:resumen--><!--/r:resumen--><!--s:contador--><p class="resenas__dato" id="visitasResenas" hidden><strong data-total>0</strong> <span><span data-total-txt>visitas</span> a la página</span></p><!--/s:contador--></div>
+      <p class="resenas__acciones">
+        <a class="btn btn--primary" href="https://search.google.com/local/writereview?placeid=ChIJKZOBz4SyKI4RbcGT10h5JYs" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#ico-star"/></svg>Escribe tu reseña en Google</a>
+        <a class="btn btn--ghost" href="https://www.google.com/maps/search/?api=1&amp;query=PARAISOS%20Agencia%20de%20Viajes%20Mocoa&amp;query_place_id=ChIJKZOBz4SyKI4RbcGT10h5JYs" target="_blank" rel="noopener">Ver las reseñas en Google</a>
+      </p>
+      <p class="resenas__nota">Se abre Google en otra pestaña; para publicar te pide entrar con tu cuenta de Google.</p><!--r:lista--><!--/r:lista-->
+    </div>
+  </section><!--/s:resenas-->
 
   <!-- ====== TIENDA (franja hacia la-tienda.html) ======
        Texto del Portafolio 2026; sin precios ni catálogo. -->
@@ -1098,9 +1113,9 @@
   <!--s:contador--><p class="visitas visitas--video" id="visitas" hidden><strong data-total>0</strong> <span data-total-txt>visitas</span> a la página</p><!--/s:contador-->
 
   <!-- Scripts propios -->
-  <script src="js/nav.js?v=20261204e" defer></script>
-  <script src="js/main.js?v=20261204e" defer></script>
-  <script src="js/colombia-map-3d.js?v=20261204e" defer></script>
-  <script src="js/wizard.js?v=20261204e" defer></script>
+  <script src="js/nav.js?v=20261204f" defer></script>
+  <script src="js/main.js?v=20261204f" defer></script>
+  <script src="js/colombia-map-3d.js?v=20261204f" defer></script>
+  <script src="js/wizard.js?v=20261204f" defer></script>
 </body>
 </html>

@@ -198,8 +198,8 @@ function ajustes_defecto(): array
     ],
     // El contador de visitas de la página aparece desde este total (0 = siempre)
     'contador_minimo' => 0,
-    // Reseñas reales que el dueño copia de su ficha de Google (sin reseñas
-    // la sección no sale). calificacion: '4,9' o vacía; total: 0 = sin resumen
+    // Reseñas reales que el dueño copia de su ficha de Google (salen como
+    // tarjetas en «Opiniones en Google»). calificacion: '4,9' o vacía; total: 0 = sin resumen
     'resenas' => [
       'calificacion' => '',
       'total' => 0,
@@ -226,12 +226,12 @@ function secciones_nombres(): array
 {
   return [
     'cinta' => ['Cinta superior', 'La franja que corre arriba con tarifas y datos (en las 3 páginas).'],
-    'contador' => ['Contador de visitas', 'El recuadro fijo abajo a la izquierda con el total de visitas, en las 3 páginas.'],
+    'contador' => ['Contador de visitas', 'El total de visitas: recuadro fijo abajo a la izquierda (3 páginas) y número en «Opiniones en Google».'],
     'mapa' => ['Mapa de destinos', 'El mapa 3D de Colombia del inicio.'],
     'asistente' => ['Cotizador', 'El asistente de 5 pasos y su enlace «Cotizar» del menú.'],
     'servicios' => ['Servicios', 'Ancestralidad, excursiones, alianzas y demás servicios.'],
     'quienes' => ['Quiénes somos (inicio)', 'El bloque del inicio. La página Nosotros sigue igual.'],
-    'resenas' => ['Reseñas de Google', 'La sección del inicio con las reseñas copiadas en «Reseñas de Google». Sin reseñas no aparece.'],
+    'resenas' => ['Opiniones en Google', 'La sección del inicio con el botón para escribir una reseña en Google y las reseñas copiadas en «Reseñas de Google».'],
     'tienda' => ['Tienda', 'La franja del inicio, el enlace del menú y la página de la tienda.'],
     'galeria' => ['Galería', 'Las fotos del inicio.'],
     'faq' => ['Preguntas frecuentes', 'También sus datos para Google.'],

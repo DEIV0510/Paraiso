@@ -1562,19 +1562,25 @@ html.lightbox-open { overflow: hidden; }
 }
 
 /* ============== OPINIONES EN GOOGLE ==============
-   Solo existe cuando el dueño copia reseñas reales en el panel (la arma
-   pagina.php). Tarjeta única del sitio: borde 1 px, sin sombra. */
+   Siempre en el inicio: botón para escribir la reseña en Google, número de
+   visitas y, si el dueño las copió en el panel, la calificación de la ficha
+   y las reseñas. Tarjeta única del sitio: borde 1 px, sin sombra. */
 .resenas { padding: var(--gap-6) 0; background: #fff; border-bottom: 1px solid var(--c-line); }
-.resenas__resumen {
-  display: flex; flex-wrap: wrap; align-items: center; gap: .4rem;
-  margin: 0; font-size: 1.0625rem; color: var(--c-text);
+.resenas__datos { display: flex; flex-wrap: wrap; column-gap: 2.5rem; }
+.resenas__dato {
+  display: flex; flex-wrap: wrap; align-items: center; gap: .45rem;
+  margin: 0 0 1.5rem; font-size: 1.0625rem; color: var(--c-text);
 }
-.resenas__resumen strong { font-family: var(--f-head); font-size: 1.5rem; font-weight: 800; line-height: 1; }
-.resenas__resumen .icon { width: 1.25rem; height: 1.25rem; margin-right: .35rem; }
-.resenas__resumen .icon,
+.resenas__dato[hidden] { display: none; }
+.resenas__dato strong { font-family: var(--f-head); font-size: 1.75rem; font-weight: 800; line-height: 1; }
+.resenas__dato .icon { width: 1.3rem; height: 1.3rem; }
+.resenas__dato .icon,
 .resena__estrellas .icon { fill: var(--c-orange-dark); stroke: none; }
+.resenas__acciones { display: flex; flex-wrap: wrap; gap: .75rem 1rem; margin: 0; }
+.resenas__acciones .btn--primary .icon { width: 1.1rem; height: 1.1rem; fill: currentColor; stroke: none; }
+.resenas__nota { margin: .75rem 0 0; font-size: .875rem; }
 .resenas__lista {
-  list-style: none; margin: 0; padding: 0;
+  list-style: none; margin: 2.5rem 0 0; padding: 0;
   display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.25rem;
 }
 .resena {
@@ -1589,13 +1595,10 @@ html.lightbox-open { overflow: hidden; }
 .resena__autor { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem .6rem; margin: 0; font-size: .9375rem; }
 .resena__autor strong { color: var(--c-text); font-weight: 700; }
 .resena__autor span { font-size: .875rem; }
-.resenas__acciones { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.75rem; margin: 2rem 0 0; }
-.resenas__escribir {
-  display: inline-block; padding: .6rem 0;
-  font-weight: 600; color: var(--c-blue-dark);
-  text-decoration: underline; text-underline-offset: 3px;
-}
+/* El número de visitas ya está en pantalla dentro de la sección: el fijo no se repite */
+html.visitas-en-pantalla .visitas { visibility: hidden; }
 @media (max-width: 600px) {
+  .resenas__acciones .btn { flex: 1 1 100%; white-space: normal; }
   .resenas__lista { grid-template-columns: minmax(0, 1fr); }
   .resena { padding: 1.25rem; }
 }
@@ -1798,7 +1801,7 @@ html.lightbox-open { overflow: hidden; }
 #tienda    { --cis: 165px; }
 #galeria   { --cis: 868px; }
 #faq       { --cis: 378px; }
-#resenas   { --cis: 443px; }   /* con 3 reseñas */
+#resenas   { --cis: 272px; }   /* sin tarjetas; con 3 reseñas, 565 */
 #contacto  { --cis: 679px; }
 /* nosotros.html */
 #mision      { --cis: 354px; }
@@ -1813,14 +1816,14 @@ html.lightbox-open { overflow: hidden; }
 @media (max-width: 1199.98px) {
   #viajes { --cis: 889px; } #putumayo { --cis: 1233px; } #asistente { --cis: 680px; }
   #servicios { --cis: 966px; } #nosotros { --cis: 764px; } #galeria { --cis: 754px; }
-  #contacto { --cis: 744px; } #resenas { --cis: 501px; } #mision { --cis: 378px; } #politicas { --cis: 715px; }
+  #contacto { --cis: 744px; } #resenas { --cis: 279px; } #mision { --cis: 378px; } #politicas { --cis: 715px; }
   #experiencia { --cis: 248px; } #cotizar { --cis: 149px; } #productos { --cis: 1678px; }
 }
 @media (max-width: 768px) {
   #viajes { --cis: 1300px; } #putumayo { --cis: 1726px; } #asistente { --cis: 739px; }
   #servicios { --cis: 1088px; } #nosotros { --cis: 1315px; } #tienda { --cis: 312px; }
   #galeria { --cis: 1049px; } #faq { --cis: 609px; } #contacto { --cis: 1224px; }
-  #resenas { --cis: 866px; }
+  #resenas { --cis: 352px; }
   #mision { --cis: 664px; } #valores { --cis: 625px; } #politicas { --cis: 1389px; }
   #experiencia { --cis: 400px; } #cotizar { --cis: 258px; }
   #productos { --cis: 2631px; } #comprar { --cis: 413px; } #jornadas { --cis: 284px; }

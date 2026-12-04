@@ -230,16 +230,26 @@
      Las 3 páginas mandan un latido a api/online.php cada 25 s mientras la
      pestaña está a la vista (el panel cuenta así quién la tiene abierta).
      La respuesta trae el total de visitas y si ya llegó al mínimo que se
-     eligió en el panel; entonces se muestra el recuadro fijo #visitas. */
-  const visitas = document.getElementById('visitas');
-  const visitasNum = visitas && visitas.querySelector('[data-total]');
-  const visitasTxt = visitas && visitas.querySelector('[data-total-txt]');
+     eligió en el panel; entonces se muestran el recuadro fijo #visitas y el
+     número de «Opiniones en Google» (#visitasResenas, solo en el inicio).
+     Mientras ese número está en pantalla, el fijo se esconde (no se repite). */
+  const visitasCajas = document.querySelectorAll('#visitas, #visitasResenas');
   const showTotal = (d) => {
-    if (!visitas || !visitasNum || !d || !d.mostrar || typeof d.total !== 'number' || d.total < 1) return;
-    visitasNum.textContent = d.total.toLocaleString('es-CO');
-    if (visitasTxt) visitasTxt.textContent = d.total === 1 ? 'visita' : 'visitas';
-    visitas.hidden = false;
+    if (!d || !d.mostrar || typeof d.total !== 'number' || d.total < 1) return;
+    visitasCajas.forEach((caja) => {
+      const num = caja.querySelector('[data-total]');
+      const txt = caja.querySelector('[data-total-txt]');
+      if (num) num.textContent = d.total.toLocaleString('es-CO');
+      if (txt) txt.textContent = d.total === 1 ? 'visita' : 'visitas';
+      caja.hidden = false;
+    });
   };
+  const visitasEnSeccion = document.getElementById('visitasResenas');
+  if (visitasEnSeccion && 'IntersectionObserver' in window) {
+    new IntersectionObserver((entries) => {
+      document.documentElement.classList.toggle('visitas-en-pantalla', entries[entries.length - 1].isIntersecting);
+    }).observe(visitasEnSeccion);
+  }
   let visitId = '';
   try { visitId = localStorage.getItem('paraisos_vid') || ''; } catch (e) { /* sin almacenamiento */ }
   if (!/^[a-f0-9]{24}$/.test(visitId)) {

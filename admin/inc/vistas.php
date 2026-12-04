@@ -377,13 +377,13 @@ function vista_tarifas(array $a): void
 function vista_resenas(array $a): void
 {
   $r = $a['resenas'];
-  titulo('Reseñas de Google', 'Las reseñas que copies aquí salen en el inicio, después de «Quiénes somos», con un enlace a la ficha de Google para que cualquiera las compruebe.');
+  titulo('Reseñas de Google', 'En el inicio, después de «Quiénes somos», está «Opiniones en Google»: el botón para que cualquiera escriba su reseña directo en tu ficha de Google, el número de visitas y las reseñas que copies aquí.');
   if (!$a['secciones']['resenas']) {
-    echo '<p class="adm-msg adm-msg--aviso">La sección está apagada en «Diseño y secciones»: lo que guardes aquí no se ve hasta que la enciendas.</p>';
+    echo '<p class="adm-msg adm-msg--aviso">«Opiniones en Google» está apagada en «Diseño y secciones»: no se ve en la página hasta que la enciendas.</p>';
   }
 
   echo '<section class="adm-caja"><h2>Conseguir más reseñas</h2>
-  <p class="adm-ayuda">Manda este enlace por WhatsApp a cada cliente cuando termine su viaje: abre Google directo en la ventana para calificar a PARAISOS.</p>
+  <p class="adm-ayuda">Es el mismo del botón «Escribe tu reseña en Google» de la página. Mándalo por WhatsApp a cada cliente cuando termine su viaje: abre Google directo en la ventana para calificar a PARAISOS.</p>
   <div class="adm-enlace">
     <input type="text" id="f_enlace_resena" value="' . e(google_enlace_resena()) . '" readonly aria-label="Enlace para pedir reseñas" />
     <button class="adm-btn adm-btn--sec" type="button" data-copiar="f_enlace_resena">Copiar enlace</button>
@@ -400,7 +400,7 @@ function vista_resenas(array $a): void
   echo '</div></fieldset>';
 
   echo '<fieldset class="adm-caja"><legend>Reseñas que se muestran</legend>
-  <p class="adm-ayuda">Hasta ' . RESENAS_MAX . '. Cópialas tal como están en Google, con el nombre de quien la escribió: no cambies ni inventes ninguna, cualquiera puede comprobarlas. Las que en Google solo tienen estrellas no se copian. En la fecha escribe el mes y el año (Google dice «hace 2 meses»). Para quitar una, borra su nombre y su texto.</p>';
+  <p class="adm-ayuda">Las reseñas nuevas quedan en Google; para que también salgan como tarjetas en la página, cópialas aquí. Hasta ' . RESENAS_MAX . ', tal como están en Google, con el nombre de quien la escribió: no cambies ni inventes ninguna, cualquiera puede comprobarlas. Las que en Google solo tienen estrellas no se copian. En la fecha escribe el mes y el año (Google dice «hace 2 meses»). Para quitar una, borra su nombre y su texto.</p>';
   $vacia = ['nombre' => '', 'estrellas' => 5, 'fecha' => '', 'texto' => ''];
   for ($i = 0; $i < RESENAS_MAX; $i++) {
     $x = isset($r['lista'][$i]) ? $r['lista'][$i] : $vacia;

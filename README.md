@@ -51,7 +51,8 @@ dev-router.php           solo local: imita el .htaccess con php -S (no se public
 izquierda en las 3 páginas: se ve al subir o bajar (el header se esconde al
 bajar), para que quien entra vea que la página tiene tráfico. En el inicio va
 a la derecha del botón de pausa del video; en celular es una pestaña pegada
-al borde de abajo o encima de la barra «Llamar / Cotizar». El total también
+al borde de abajo o encima de la barra «Llamar / Cotizar». En el inicio el
+número también está dentro de «Opiniones en Google». El total también
 está fijo en la barra superior del panel y primero en «Uso de la página».
 
 Cuenta todas las páginas vistas (inicio, Nosotros y Tienda) desde que se
@@ -77,16 +78,23 @@ Ficha de PARAISOS en Google Maps: place_id `ChIJKZOBz4SyKI4RbcGT10h5JYs`
 (cid 10026553499171668333), constante `GOOGLE_PLACE_ID` en
 `admin/inc/nucleo.php`. El 2026-12-04 tenía 1 reseña (5 estrellas, sin texto).
 
-- **Sección «Opiniones en Google»** del inicio, después de «Quiénes somos»:
-  en `index.html` es solo la marca vacía `<!--s:resenas--><!--/s:resenas-->`
-  y `pagina.php` la llena con las reseñas que el dueño copia en el panel
-  («Reseñas de Google»: calificación y número de la ficha, y hasta 6 reseñas
-  con nombre, estrellas, mes y texto). Sin reseñas copiadas no sale nada. Trae
-  los botones «Ver las reseñas en Google» (la ficha) y «Escribe tu reseña».
-- **Pedir reseñas**: el panel muestra el enlace
-  `https://search.google.com/local/writereview?placeid=…` con un botón para
-  copiarlo y mandarlo por WhatsApp a cada cliente. El mismo enlace está fijo en
-  el contacto del inicio («Reseñas en Google · Escribe tu reseña»).
+- **Bloque «Opiniones en Google»** del inicio, después de «Quiénes somos»
+  (siempre visible; se apaga en «Diseño y secciones»):
+  - «Escribe tu reseña en Google» abre la ventana de Google para calificar a
+    PARAISOS (`https://search.google.com/local/writereview?placeid=…`): la
+    reseña queda publicada en la ficha de Google, con la cuenta de Google de
+    quien la escribe. Ninguna página puede publicar en Google por otra
+    persona, así que no hay formulario propio.
+  - El número de visitas (`#visitasResenas`, lo pone `nav.js` con el mismo
+    total y mínimo del contador). Mientras está en pantalla, el contador fijo
+    se esconde para no repetirse (`html.visitas-en-pantalla`).
+  - `pagina.php` llena `<!--r:resumen-->` (calificación y número de la ficha)
+    y `<!--r:lista-->` (hasta 6 reseñas con nombre, estrellas, mes y texto)
+    con lo que el dueño copia en el panel («Reseñas de Google»). Las reseñas
+    nuevas llegan a Google solas; para que salgan como tarjetas aquí, se copian.
+- **Pedir reseñas**: el panel muestra el mismo enlace con un botón para
+  copiarlo y mandarlo por WhatsApp a cada cliente. También está en el
+  contacto del inicio («Reseñas en Google · Escribe tu reseña»).
 - «Ver en Google Maps» del contacto y `hasMap` de los datos para Google llevan
   `query_place_id`, así abren la ficha del negocio y no solo la dirección.
   `sameAs` incluye el enlace de la ficha.
@@ -124,7 +132,8 @@ https://viajesparaisos.com/admin/ (Google no lo indexa). Secciones:
 Cómo funciona: `.htaccess` manda `/`, `nosotros.html` y `la-tienda.html` a
 `pagina.php`, que lee el HTML y aplica los ajustes sobre marcas en comentarios
 (`<!--s:galeria-->`, `<!--e:hero_titulo-->`, `<!--t:huila-->`,
-`<!--l:cinta-->`; `<!--s:resenas-->` va vacía y la llena el panel). Sin
+`<!--l:cinta-->`; `<!--r:resumen-->` y `<!--r:lista-->` van vacías y las
+llena el panel). Sin
 ajustes, la página sale idéntica al archivo, y si algo
 falla sirve el HTML tal cual. **Si editas los HTML a mano, no borres esas
 marcas.** Los datos de contacto se cambian buscando el texto original exacto.
