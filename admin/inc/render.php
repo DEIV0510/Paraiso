@@ -81,7 +81,7 @@ function render_aplicar(string $html, array $a, string $pagina): string
     $html = html_clase($html, 'sin-barra');
   }
 
-  /* Opiniones en Google: calificación y reseñas copiadas en el panel */
+  /* «Déjanos tu comentario»: calificación y reseñas copiadas en el panel */
   if ($pagina === 'index' && $a['secciones']['resenas']) {
     if ($a['resenas']['total'] > 0) {
       $html = marca_poner($html, 'r:resumen', resenas_resumen_html($a['resenas']));
@@ -180,7 +180,7 @@ function render_aplicar(string $html, array $a, string $pagina): string
   return $html;
 }
 
-/* «Opiniones en Google» (el bloque está en index.html): calificación de la
+/* «Déjanos tu comentario» (el bloque está en index.html): calificación de la
    ficha y reseñas copiadas en el panel. Todo el texto pasa por e(). */
 function resenas_resumen_html(array $r): string
 {

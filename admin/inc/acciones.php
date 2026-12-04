@@ -187,9 +187,9 @@ function accion_resenas(array $a): array
   }
   $avisos = [];
   if ($lista && !$a['secciones']['resenas']) {
-    $avisos[] = 'La sección «Opiniones en Google» está apagada en «Diseño y secciones»: enciéndela para que se vea en la página.';
+    $avisos[] = 'La sección «Déjanos tu comentario» está apagada en «Diseño y secciones»: enciéndela para que se vea en la página.';
   }
-  $ok = $lista ? 'Reseñas guardadas. Ya se ven en el inicio, en «Opiniones en Google».' : 'Guardado. «Opiniones en Google» sigue en el inicio con el botón para escribir reseñas, sin tarjetas.';
+  $ok = $lista ? 'Reseñas guardadas. Ya se ven en el inicio, en «Déjanos tu comentario».' : 'Guardado. «Déjanos tu comentario» sigue en el inicio con el botón para escribir reseñas, sin tarjetas.';
   return resultado(true, $nuevo, [$ok], 'Reseñas de Google', $avisos);
 }
 

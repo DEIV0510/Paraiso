@@ -377,13 +377,13 @@ function vista_tarifas(array $a): void
 function vista_resenas(array $a): void
 {
   $r = $a['resenas'];
-  titulo('Reseñas de Google', 'En el inicio, después de «Quiénes somos», está «Opiniones en Google»: el botón para que cualquiera escriba su reseña directo en tu ficha de Google, el número de visitas y las reseñas que copies aquí.');
+  titulo('Reseñas de Google', 'En el inicio, después de «Quiénes somos», está «Déjanos tu comentario»: el botón para que cualquiera escriba su reseña directo en tu ficha de Google, el número de visitas y las reseñas que copies aquí.');
   if (!$a['secciones']['resenas']) {
-    echo '<p class="adm-msg adm-msg--aviso">«Opiniones en Google» está apagada en «Diseño y secciones»: no se ve en la página hasta que la enciendas.</p>';
+    echo '<p class="adm-msg adm-msg--aviso">«Déjanos tu comentario» está apagada en «Diseño y secciones»: no se ve en la página hasta que la enciendas.</p>';
   }
 
   echo '<section class="adm-caja"><h2>Conseguir más reseñas</h2>
-  <p class="adm-ayuda">Es el mismo del botón «Escribe tu reseña en Google» de la página. Mándalo por WhatsApp a cada cliente cuando termine su viaje: abre Google directo en la ventana para calificar a PARAISOS.</p>
+  <p class="adm-ayuda">Es el mismo del botón «Deja tu comentario en Google» de la página. Mándalo por WhatsApp a cada cliente cuando termine su viaje: abre Google directo en la ventana para calificar a PARAISOS.</p>
   <div class="adm-enlace">
     <input type="text" id="f_enlace_resena" value="' . e(google_enlace_resena()) . '" readonly aria-label="Enlace para pedir reseñas" />
     <button class="adm-btn adm-btn--sec" type="button" data-copiar="f_enlace_resena">Copiar enlace</button>

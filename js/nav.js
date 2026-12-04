@@ -231,7 +231,7 @@
      pestaña está a la vista (el panel cuenta así quién la tiene abierta).
      La respuesta trae el total de visitas y si ya llegó al mínimo que se
      eligió en el panel; entonces se muestran el recuadro fijo #visitas y el
-     número de «Opiniones en Google» (#visitasResenas, solo en el inicio).
+     número de «Déjanos tu comentario» (#visitasResenas, solo en el inicio).
      Mientras ese número está en pantalla, el fijo se esconde (no se repite). */
   const visitasCajas = document.querySelectorAll('#visitas, #visitasResenas');
   const showTotal = (d) => {

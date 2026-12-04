@@ -52,7 +52,7 @@ izquierda en las 3 páginas: se ve al subir o bajar (el header se esconde al
 bajar), para que quien entra vea que la página tiene tráfico. En el inicio va
 a la derecha del botón de pausa del video; en celular es una pestaña pegada
 al borde de abajo o encima de la barra «Llamar / Cotizar». En el inicio el
-número también está dentro de «Opiniones en Google». El total también
+número también está dentro de «Déjanos tu comentario». El total también
 está fijo en la barra superior del panel y primero en «Uso de la página».
 
 Cuenta todas las páginas vistas (inicio, Nosotros y Tienda) desde que se
@@ -78,9 +78,9 @@ Ficha de PARAISOS en Google Maps: place_id `ChIJKZOBz4SyKI4RbcGT10h5JYs`
 (cid 10026553499171668333), constante `GOOGLE_PLACE_ID` en
 `admin/inc/nucleo.php`. El 2026-12-04 tenía 1 reseña (5 estrellas, sin texto).
 
-- **Bloque «Opiniones en Google»** del inicio, después de «Quiénes somos»
+- **Bloque «Déjanos tu comentario»** del inicio, después de «Quiénes somos»
   (siempre visible; se apaga en «Diseño y secciones»):
-  - «Escribe tu reseña en Google» abre la ventana de Google para calificar a
+  - «Deja tu comentario en Google» abre la ventana de Google para calificar a
     PARAISOS (`https://search.google.com/local/writereview?placeid=…`): la
     reseña queda publicada en la ficha de Google, con la cuenta de Google de
     quien la escribe. Ninguna página puede publicar en Google por otra
